@@ -245,3 +245,7 @@ if (LLAMA_BUILD_EXAMPLES)
     add_subdirectory(examples)
     add_subdirectory(pocs)
 endif()
+
+if (LLAMA_STANDALONE)
+    add_subdirectory(jina)
+endif()

@@ -3405,7 +3405,15 @@ bool create_tensors_helper::create_gemma4_tensors(const LLM_TN & tn) {
     }
 
     model.tok_embd = create_tensor(ctx_input, tn(LLM_TENSOR_TOKEN_EMBD, "weight"), {n_embd, n_vocab}, 0);
-    model.output = create_tensor(ctx_output, tn(LLM_TENSOR_OUTPUT, "weight"), {n_embd, n_vocab}, llama_model_loader::TENSOR_NOT_REQUIRED);
+    // Jina projects to its 267 decision markers only. The remaining vocabulary
+    // positions are masked in the graph, so the public logits API stays unchanged.
+    const auto decision = model.gguf_kv.find("gemma4.decision.type");
+    const bool jina = decision != model.gguf_kv.end() && decision->second == "jina";
+    if (jina && (n_vocab != 262411 || n_embd != 2816)) {
+        throw std::runtime_error("invalid Jina Decision v1 vocabulary or hidden size");
+    }
+    model.output = create_tensor(ctx_output, tn(LLM_TENSOR_OUTPUT, "weight"),
+                                 {n_embd, jina ? 267 : n_vocab}, jina ? 0 : llama_model_loader::TENSOR_NOT_REQUIRED);
     // if output is NULL, init from the input tok embed
     if (!model.output) {
         model.output = create_tensor(ctx_output, tn(LLM_TENSOR_TOKEN_EMBD, "weight"), {n_embd, n_vocab}, llama_model_loader::TENSOR_DUPLICATED);

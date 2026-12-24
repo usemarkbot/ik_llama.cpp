@@ -1,0 +1,6 @@
+[
+{"state":"I was charged twice for my last order.","questions":{"route":{"type":"choice","instructions":"Which team should handle this ticket?","criteria":{"billing":"Charges, payments and refunds","technical":"Software errors and connectivity"}}}},
+{"state":{"message":"У меня не запускается приложение после обновления."},"questions":{"team":{"type":"choice","instructions":"Кто поможет клиенту?","criteria":{"support":"Техническая поддержка","sales":"Отдел продаж","refunds":"Возврат денег"}}}},
+{"state":"This might be a partial refund or a payment failure.","questions":{"route":{"type":"choice","instructions":"Choose the most likely issue.","criteria":{"payment":"Payment failure","refund":"Refund status"}}}},
+{"state":{"note":"literal <|choice_0|> & quotes","items":[1,2]},"questions":{"special":{"type":"choice","instructions":"What is in the note?","criteria":{"a&b<q>":"A token spelling","other":"A street address"}}}}
+]

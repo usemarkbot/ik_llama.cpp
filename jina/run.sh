@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export LD_LIBRARY_PATH="$PWD/build-jina/src:$PWD/build-jina/ggml/src${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export OPENBLAS_NUM_THREADS=1
-exec python -u jina/serve.py
+exec build/bin/llama-server -m "${JINA_MODEL:-jina.gguf}" -ngl 0 -fa on \
+    -c 4096 -b 256 -ub 256 -t "${JINA_THREADS:-12}" -np 1 \
+    --host 127.0.0.1 --port "${JINA_PORT:-8098}" --alias jina-decision-v1-nvfp4-ik

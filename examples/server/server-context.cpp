@@ -4850,7 +4850,8 @@ void server_context::batch_pending_prompt(const int32_t n_ubatch, const int32_t 
                         // if input prompt is too big, truncate it (if group attention self-extend is disabled)
                         // context shift for prompt processing
                         if (slot.ga_n == 1 && slot.n_prompt_tokens >= slot.n_ctx) {
-                            if (!params_base.ctx_shift) {
+                            if (!params_base.ctx_shift || (slot.task->type == SERVER_TASK_TYPE_DECISION &&
+                                    decision.type == COMMON_DECISION_TYPE_JINA)) {
                                 send_error(slot,
                                         string_format("request (%d tokens) exceeds the available context size (%d tokens), try increasing it",
                                             slot.n_prompt_tokens, slot.n_ctx),
@@ -5871,6 +5872,9 @@ void server_context::process_batch_tokens(int32_t & n_batch) {
 
             if (slot.task->type == SERVER_TASK_TYPE_DECISION) {
                 send_decision(slot, slot.i_batch - i);
+                if (decision.type == COMMON_DECISION_TYPE_JINA) {
+                    slot_clear_cache(slot);
+                }
                 slot.release();
                 slot.i_batch = -1;
                 continue; // continue loop of slots

@@ -164,8 +164,5 @@ a.out.*
 .github
 
 # Jina local inference and conversion
-/build-jina/
 /weights/
-/marker_head.npy
 /jina.gguf.tmp
-/.venv/

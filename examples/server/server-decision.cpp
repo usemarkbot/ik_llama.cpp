@@ -23,6 +23,7 @@ static std::string decision_meta_str(const llama_model * model, const std::strin
 }
 
 static const std::map<common_decision_type, std::string> COMMON_DECISION_TYPE_NAMES = {
+    { COMMON_DECISION_TYPE_JINA,    "jina"    },
     { COMMON_DECISION_TYPE_OPENJEV, "openjev" },
     { COMMON_DECISION_TYPE_LEV,     "lev"     },
     { COMMON_DECISION_TYPE_NIMBLE,  "nimble"  },
@@ -89,7 +90,21 @@ void server_decision_context::init(const llama_model * model) {
         temperatures[key + prefix_temp.size()] = temp;
     }
 
-    if (model_type == COMMON_DECISION_TYPE_OPENJEV) {
+    if (model_type == COMMON_DECISION_TYPE_JINA) {
+        if (!temperatures.count("choice") || !std::isfinite(temperatures.at("choice"))) {
+            throw std::runtime_error("missing or invalid Jina choice temperature");
+        }
+        for (int i = 0; i < 255; ++i) {
+            const auto marker = string_format("<|choice_%d|>", i);
+            const auto ids = common_tokenize(vocab, marker, false, true);
+            if (ids.size() != 1 || ids.front() != 262144 + i) {
+                throw std::runtime_error("invalid Jina marker: " + marker);
+            }
+            labels.push_back(ids.front());
+            label_texts.push_back(marker);
+        }
+        n_options_max = labels.size();
+    } else if (model_type == COMMON_DECISION_TYPE_OPENJEV) {
         // one letter per option, each must be a single token
         const std::string letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
         for (const char c : letters) {
@@ -140,6 +155,9 @@ std::vector<server_decision_question> server_decision_context::parse_questions(c
         throw std::invalid_argument("\"questions\" must be a non-empty object");
     }
 
+    if (type == COMMON_DECISION_TYPE_JINA && body.at("questions").size() != 1) {
+        throw std::invalid_argument("Jina requires exactly one question");
+    }
     std::vector<server_decision_question> questions;
     for (const auto & [id, q] : body.at("questions").items()) {
         auto err = [&id = id](const std::string & msg) {
@@ -190,6 +208,10 @@ std::vector<server_decision_question> server_decision_context::parse_questions(c
             throw err("\"type\" must be one of: choice, score, noul");
         }
 
+        if (type == COMMON_DECISION_TYPE_JINA &&
+                (question.type != SERVER_DECISION_QUESTION_CHOICE || question.options.size() < 2)) {
+            throw err("Jina requires a choice question with at least two options");
+        }
         if (question.options.size() > n_options_max) {
             throw err(string_format("too many options (%zu), this model supports at most %zu", question.options.size(), n_options_max));
         }
@@ -309,6 +331,30 @@ json server_decision_context::render_options(const server_decision_question & qu
     return options;
 }
 
+// Jina AI modeling.py (CC BY-NC 4.0). Preserve JSON order and escape marker
+// spellings supplied by the caller before inserting our own decision tokens.
+static std::string jina_text(const json & value) {
+    std::string s = value.is_string() ? value.get<std::string>() : value.dump();
+    size_t pos = 0;
+    while ((pos = s.find("<|", pos)) != std::string::npos) {
+        if (s.compare(pos, 9, "<|choice_") == 0 || s.compare(pos, 8, "<|level_") == 0 ||
+            s.compare(pos, 7, "<|yes|>") == 0 || s.compare(pos, 6, "<|no|>") == 0) {
+            s.insert(pos + 1, "\\");
+        }
+        pos += 2;
+    }
+    return s;
+}
+
+static std::string jina_key(const std::string & key) {
+    std::string escaped = jina_text(key);
+    string_replace_all(escaped, "&", "&amp;");
+    string_replace_all(escaped, "<", "&lt;");
+    string_replace_all(escaped, ">", "&gt;");
+    string_replace_all(escaped, "\"", "&quot;");
+    return escaped;
+}
+
 std::string server_decision_context::render(
         const json & state,
         const std::vector<server_decision_question> & questions,
@@ -320,8 +366,20 @@ std::string server_decision_context::render(
         {"type",         decision_question_type_name(question.type)},
         {"instructions", question.instructions},
         {"state",        state},
-        {"options",      render_options(question, variant)},
+        {"options",      type == COMMON_DECISION_TYPE_JINA ? json() : render_options(question, variant)},
     };
+
+    if (type == COMMON_DECISION_TYPE_JINA) {
+        std::string blocks;
+        for (size_t i = 0; i < question.options.size(); ++i) {
+            const auto & opt = question.options[i];
+            blocks += "<choice key=\"" + jina_key(opt.key) + "\">\n" + label_texts[i] + "\n"
+                    + jina_text(opt.description) + "\n</choice>\n";
+        }
+        inp["state"] = jina_text(state);
+        inp["instructions"] = jina_text(question.instructions);
+        inp["options"] = blocks;
+    }
 
     // the nimble prompt lists all the questions of the request
     if (type == COMMON_DECISION_TYPE_NIMBLE) {
@@ -361,7 +419,22 @@ void server_decision_context::fill_task(
 
     // lev reads the ratings of a noul question at its first labels, not at the digits
     task.decision.labels.assign(labels.begin(), labels.begin() + n_outputs(question));
-    task.tokens = server_tokens(common_tokenize(vocab, prompt, false, true), false);
+    const auto ids = common_tokenize(vocab, prompt, false, true);
+    if (type == COMMON_DECISION_TYPE_JINA) {
+        // Reusing a different prefix changes quantized batch boundaries and
+        // can shift scores. Recompute the entire prompt for each decision.
+        task.data["cache_prompt"] = false;
+        size_t next = 0;
+        for (const auto id : ids) {
+            if (id >= labels.front() && (next == task.decision.labels.size() || id != labels[next++])) {
+                throw std::invalid_argument("unexpected Jina marker in prompt");
+            }
+        }
+        if (next != task.decision.labels.size()) {
+            throw std::invalid_argument("missing Jina markers in prompt");
+        }
+    }
+    task.tokens = server_tokens(ids, false);
 }
 
 //
@@ -472,7 +545,7 @@ json server_decision_context::format_answer(const server_decision_question & que
         const size_t best = std::max_element(probs.begin(), probs.end()) - probs.begin();
         answer["choice"]        = question.options[best].key;
         answer["probabilities"] = probabilities;
-        answer["confidence"]    = decision_confidence_choice(probs);
+        answer["confidence"]    = type == COMMON_DECISION_TYPE_JINA ? probs[best] : decision_confidence_choice(probs);
     } else {
         double expected = 0.0;
         json legend = json::object();

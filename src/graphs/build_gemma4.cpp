@@ -1196,6 +1196,13 @@ ggml_cgraph * llm_build_context::build_gemma4() {
         cur = ggml_softcap(ctx0, cur, 1.0f / hparams.f_final_logit_softcapping, hparams.f_final_logit_softcapping);
     }
 
+    // The Jina marker embeddings occupy the final rows of the vocabulary.
+    // Compute just the small projection and return logits at their true token IDs.
+    if (model.output->ne[1] < hparams.n_vocab) {
+        auto * masked = ggml_new_tensor_2d(ctx0, GGML_TYPE_F32, hparams.n_vocab - cur->ne[0], cur->ne[1]);
+        masked = ggml_fill_inplace(ctx0, masked, -INFINITY);
+        cur = ggml_concat(ctx0, masked, cur, 0);
+    }
     cb(cur, "result_output", -1);
 
     ggml_build_forward_expand(gf, cur);

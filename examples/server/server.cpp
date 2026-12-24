@@ -771,7 +771,9 @@ int main(int argc, char ** argv) {
     };
 
     // register server middlewares
-    svr->set_pre_routing_handler([&middleware_validate_api_key, &middleware_server_state](const httplib::Request& req, httplib::Response& res) {
+    const char * jina_clients = std::getenv("JINA_ALLOWED_IPS");
+    const auto allowed_ips = jina_clients ? string_split<std::string>(jina_clients, ',') : std::vector<std::string>{};
+    svr->set_pre_routing_handler([&middleware_validate_api_key, &middleware_server_state, &ctx_server, &allowed_ips, jina_clients](const httplib::Request& req, httplib::Response& res) {
         res.set_header("Access-Control-Allow-Origin", req.get_header_value("Origin"));
         // If this is OPTIONS request, skip validation because browsers don't include Authorization header
         if (req.method == "OPTIONS") {
@@ -787,6 +789,24 @@ int main(int argc, char ** argv) {
         if (!middleware_validate_api_key(req, res)) {
             return httplib::Server::HandlerResponse::Handled;
         }
+        // A compact marker head cannot serve general text generation.
+        if (ctx_server.decision.type == COMMON_DECISION_TYPE_JINA) {
+            if (jina_clients != nullptr && std::find(allowed_ips.begin(), allowed_ips.end(), req.remote_addr) == allowed_ips.end()) {
+                res.status = 403;
+                res.set_content("{}", "application/json");
+                return httplib::Server::HandlerResponse::Handled;
+            }
+            if (!(req.method == "GET" && req.path == "/health") &&
+                !(req.method == "POST" && req.path == "/v1/systemone")) {
+                res.status = 404;
+                res.set_content("{}", "application/json");
+                return httplib::Server::HandlerResponse::Handled;
+            }
+            if (req.body.size() > 131072) {
+                res_err(res, format_error_response("Request too large", ERROR_TYPE_INVALID_REQUEST));
+                return httplib::Server::HandlerResponse::Handled;
+            }
+        }
         return httplib::Server::HandlerResponse::Unhandled;
         });
 
@@ -799,6 +819,10 @@ int main(int argc, char ** argv) {
         switch (current_state) {
             case SERVER_STATE_READY:
                 {
+                    if (ctx_server.decision.type == COMMON_DECISION_TYPE_JINA) {
+                        res_ok(res, json{{"model", params.model_alias}, {"status", "loaded"}});
+                        return;
+                    }
                     // request slots data using task queue
                     server_task task;
                     task.id   = ctx_server.queue_tasks.get_new_id();
@@ -1723,7 +1747,12 @@ int main(int argc, char ** argv) {
             return;
         }
 
-        const json body = json::parse(req.body);
+        const auto started = std::chrono::steady_clock::now();
+        const json body = json::parse(req.body, nullptr, false);
+        if (!body.is_object()) {
+            res_err(res, format_error_response("Expected a JSON object", ERROR_TYPE_INVALID_REQUEST));
+            return;
+        }
         std::vector<server_decision_question> questions;
         size_t n_images = 0;
         try {
@@ -1748,7 +1777,12 @@ int main(int argc, char ** argv) {
                     server_task task = server_task(SERVER_TASK_TYPE_DECISION);
                     task.id = ctx_server.queue_tasks.get_new_id();
                     task.index = tasks.size();
-                    decision.fill_task(state, questions, question, variant, task);
+                    try {
+                        decision.fill_task(state, questions, question, variant, task);
+                    } catch (const std::invalid_argument & e) {
+                        res_err(res, format_error_response(e.what(), ERROR_TYPE_INVALID_REQUEST));
+                        return;
+                    }
                     tasks.push_back(std::move(task));
                 }
             }
@@ -1780,6 +1814,10 @@ int main(int argc, char ** argv) {
             answers[question.id] = decision.format_answer(question, scores);
         }
 
+        if (decision.type == COMMON_DECISION_TYPE_JINA) {
+            const std::chrono::duration<double> elapsed = std::chrono::steady_clock::now() - started;
+            fprintf(stderr, "choice %d %.3f\n", n_tokens, elapsed.count());
+        }
         res_ok(res, json{
             {"model",   params.model_alias},
             {"answers", answers},
