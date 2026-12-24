@@ -95,6 +95,10 @@ sha256sum -c jina/SHA256SUMS
 
 The v2.1 checksum uses the new header and the verified v2.0 tensor data. Use `sha256sum -c jina/SHA256SUMS.v2.0` for an earlier file.
 
+## Russian evaluation
+
+On the same 270 [Razvilka questions](jina/razvilka/README.md), FRIDA V2 28B scored 258, local Jina NVFP4 scored 249 and published Jina BF16 scored 248. The two Jina versions agreed on 269 labels.
+
 ## Comparison with the Jina API · v2.0 tests
 
 The Jina launcher disables Flash Attention by default as of v2.0.2. This changes CPU attention calculations and can affect close decisions. The following earlier comparison used Flash Attention enabled.

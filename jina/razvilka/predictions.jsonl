@@ -1,0 +1,270 @@
+{"id": "domain18-massive_scenario-0015", "prediction": "news", "confidence": 0.9016125181023156, "winning_probability": 0.9139109533395261, "input_tokens": 500, "elapsed_seconds": 5.376}
+{"id": "emotion_choice-cedr-0121", "prediction": "нет эмоции", "confidence": 0.963968137653525, "winning_probability": 0.9699734480446042, "input_tokens": 550, "elapsed_seconds": 5.5202}
+{"id": "entity_sentiment-rusentne-2139", "prediction": "Положительная", "confidence": 0.7321557275775984, "winning_probability": 0.8214371517183989, "input_tokens": 570, "elapsed_seconds": 5.8765}
+{"id": "grnti28-grnti-0014", "prediction": "Культура. Культурология", "confidence": 0.8544283610848169, "winning_probability": 0.8726248159492148, "input_tokens": 999, "elapsed_seconds": 10.739}
+{"id": "intents60-massive_intent-0087", "prediction": "music_settings", "confidence": 0.9989245387465592, "winning_probability": 0.9990589714032393, "input_tokens": 538, "elapsed_seconds": 6.0744}
+{"id": "oecd29-oecd-0023", "prediction": "Клиническая медицина", "confidence": 0.6611773229314478, "winning_probability": 0.7035301575650168, "input_tokens": 760, "elapsed_seconds": 7.676}
+{"id": "sentiment3-rureviews-0052", "prediction": "positive", "confidence": 0.8727356453462161, "winning_probability": 0.9151570968974774, "input_tokens": 409, "elapsed_seconds": 4.0168}
+{"id": "sentiment_film3-kinopoisk-0045", "prediction": "Good", "confidence": 0.9984173935327543, "winning_probability": 0.9989449290218363, "input_tokens": 736, "elapsed_seconds": 7.5791}
+{"id": "task_type35-pollux_instructions-0209", "prediction": "Составить план действий", "confidence": 0.9848532619516476, "winning_probability": 0.9867466042076917, "input_tokens": 632, "elapsed_seconds": 6.1461}
+{"id": "topics6-headline-0043", "prediction": "культура", "confidence": 0.9787356401344167, "winning_probability": 0.9822797001120139, "input_tokens": 566, "elapsed_seconds": 6.2185}
+{"id": "domain18-massive_scenario-0084", "prediction": "recommendation", "confidence": 0.9371334489214609, "winning_probability": 0.9449917678062782, "input_tokens": 506, "elapsed_seconds": 4.9812}
+{"id": "emotion_choice-cedr-0119", "prediction": "нет эмоции", "confidence": 0.9922849132052974, "winning_probability": 0.9935707610044145, "input_tokens": 532, "elapsed_seconds": 5.5826}
+{"id": "entity_sentiment-rusentne-2026", "prediction": "Положительная", "confidence": 0.9360034778830986, "winning_probability": 0.9573356519220658, "input_tokens": 577, "elapsed_seconds": 5.6744}
+{"id": "grnti28-grnti-0052", "prediction": "Физика", "confidence": 0.9323178376291911, "winning_probability": 0.9407781079255422, "input_tokens": 844, "elapsed_seconds": 9.1809}
+{"id": "intents60-massive_intent-0062", "prediction": "email_query", "confidence": 0.999277735394794, "winning_probability": 0.9993680184704448, "input_tokens": 543, "elapsed_seconds": 5.9434}
+{"id": "oecd29-oecd-0082", "prediction": "Психологические науки", "confidence": 0.9937653164131399, "winning_probability": 0.9945446518614974, "input_tokens": 832, "elapsed_seconds": 8.413}
+{"id": "sentiment3-rureviews-0047", "prediction": "neutral", "confidence": 0.403396781345741, "winning_probability": 0.6022645208971606, "input_tokens": 466, "elapsed_seconds": 5.0018}
+{"id": "sentiment_film3-kinopoisk-0102", "prediction": "Good", "confidence": 0.5287159267974675, "winning_probability": 0.6858106178649783, "input_tokens": 854, "elapsed_seconds": 9.1653}
+{"id": "task_type35-pollux_instructions-0044", "prediction": "Информационный поиск", "confidence": 0.7525994506647871, "winning_probability": 0.7835245193316887, "input_tokens": 615, "elapsed_seconds": 7.0102}
+{"id": "topics6-headline-0049", "prediction": "политика", "confidence": 0.9312016592040964, "winning_probability": 0.942668049336747, "input_tokens": 558, "elapsed_seconds": 5.6032}
+{"id": "domain18-massive_scenario-0038", "prediction": "play", "confidence": 0.9754603519430692, "winning_probability": 0.9785278079501856, "input_tokens": 501, "elapsed_seconds": 5.063}
+{"id": "emotion_choice-cedr-0101", "prediction": "грусть", "confidence": 0.9866685706853817, "winning_probability": 0.9888904755711514, "input_tokens": 525, "elapsed_seconds": 5.5608}
+{"id": "entity_sentiment-rusentne-2063", "prediction": "Нейтральная", "confidence": 0.8533411332920733, "winning_probability": 0.9022274221947156, "input_tokens": 596, "elapsed_seconds": 6.555}
+{"id": "grnti28-grnti-0041", "prediction": "Политика и политические науки", "confidence": 0.995429286035096, "winning_probability": 0.996000625280709, "input_tokens": 1037, "elapsed_seconds": 10.8756}
+{"id": "intents60-massive_intent-0013", "prediction": "iot_cleaning", "confidence": 0.9999680378284593, "winning_probability": 0.9999720330999019, "input_tokens": 556, "elapsed_seconds": 5.8628}
+{"id": "oecd29-oecd-0035", "prediction": "Строительство и архитектура", "confidence": 0.9016170508322185, "winning_probability": 0.9139149194781913, "input_tokens": 749, "elapsed_seconds": 7.1885}
+{"id": "sentiment3-rureviews-0055", "prediction": "negative", "confidence": 0.8983992531079736, "winning_probability": 0.9322661687386491, "input_tokens": 501, "elapsed_seconds": 5.2785}
+{"id": "sentiment_film3-kinopoisk-0072", "prediction": "Neutral", "confidence": 0.6959314158117466, "winning_probability": 0.7972876105411644, "input_tokens": 966, "elapsed_seconds": 10.5186}
+{"id": "task_type35-pollux_instructions-0045", "prediction": "Логические задачи", "confidence": 0.9593022793048248, "winning_probability": 0.9643894943917217, "input_tokens": 612, "elapsed_seconds": 6.2456}
+{"id": "topics6-headline-0058", "prediction": "спорт", "confidence": 0.9914412725655802, "winning_probability": 0.9928677271379835, "input_tokens": 557, "elapsed_seconds": 5.5299}
+{"id": "domain18-massive_scenario-0104", "prediction": "calendar", "confidence": 0.9907838961926758, "winning_probability": 0.9919359091685913, "input_tokens": 507, "elapsed_seconds": 5.0247}
+{"id": "emotion_choice-cedr-0126", "prediction": "радость", "confidence": 0.9606569822776562, "winning_probability": 0.9672141518980468, "input_tokens": 513, "elapsed_seconds": 5.223}
+{"id": "entity_sentiment-rusentne-2091", "prediction": "Положительная", "confidence": 0.9538946908487668, "winning_probability": 0.9692631272325112, "input_tokens": 598, "elapsed_seconds": 6.3395}
+{"id": "grnti28-grnti-0078", "prediction": "Машиностроение", "confidence": 0.9836311125313095, "winning_probability": 0.9856772234648958, "input_tokens": 709, "elapsed_seconds": 7.1082}
+{"id": "intents60-massive_intent-0056", "prediction": "alarm_set", "confidence": 0.9364069743811994, "winning_probability": 0.9443561025835494, "input_tokens": 529, "elapsed_seconds": 5.7007}
+{"id": "oecd29-oecd-0110", "prediction": "Животноводство и молочное дело", "confidence": 0.9789233961898177, "winning_probability": 0.9815579716660905, "input_tokens": 986, "elapsed_seconds": 10.4659}
+{"id": "sentiment3-rureviews-0041", "prediction": "negative", "confidence": 0.9539573743985985, "winning_probability": 0.9693049162657323, "input_tokens": 586, "elapsed_seconds": 6.2508}
+{"id": "sentiment_film3-kinopoisk-0086", "prediction": "Neutral", "confidence": 0.30341880230734436, "winning_probability": 0.5356125348715629, "input_tokens": 870, "elapsed_seconds": 9.3003}
+{"id": "task_type35-pollux_instructions-0032", "prediction": "Суммаризация", "confidence": 0.9945237280913285, "winning_probability": 0.9952082620799124, "input_tokens": 851, "elapsed_seconds": 8.6082}
+{"id": "topics6-headline-0120", "prediction": "спорт", "confidence": 0.9704360121749326, "winning_probability": 0.9753633434791105, "input_tokens": 562, "elapsed_seconds": 6.0725}
+{"id": "domain18-massive_scenario-0129", "prediction": "general", "confidence": 0.421139825748983, "winning_probability": 0.4934973475303601, "input_tokens": 507, "elapsed_seconds": 4.986}
+{"id": "emotion_choice-cedr-0049", "prediction": "удивление", "confidence": 0.993373545856044, "winning_probability": 0.9944779548800367, "input_tokens": 508, "elapsed_seconds": 4.962}
+{"id": "entity_sentiment-rusentne-2064", "prediction": "Нейтральная", "confidence": 0.9516329814501583, "winning_probability": 0.9677553209667723, "input_tokens": 569, "elapsed_seconds": 5.5191}
+{"id": "grnti28-grnti-0060", "prediction": "Биология", "confidence": 0.9880241219122918, "winning_probability": 0.9895211066732553, "input_tokens": 759, "elapsed_seconds": 7.3862}
+{"id": "intents60-massive_intent-0066", "prediction": "email_querycontact", "confidence": 0.9990272784804209, "winning_probability": 0.9991488686703683, "input_tokens": 538, "elapsed_seconds": 5.8732}
+{"id": "oecd29-oecd-0053", "prediction": "Искусствоведение", "confidence": 0.9976226929259069, "winning_probability": 0.9979198563101686, "input_tokens": 728, "elapsed_seconds": 7.8997}
+{"id": "sentiment3-rureviews-0079", "prediction": "positive", "confidence": 0.9995601683373732, "winning_probability": 0.9997067788915822, "input_tokens": 420, "elapsed_seconds": 4.5806}
+{"id": "sentiment_film3-kinopoisk-0107", "prediction": "Neutral", "confidence": 0.7053462099018548, "winning_probability": 0.8035641399345699, "input_tokens": 828, "elapsed_seconds": 8.3304}
+{"id": "task_type35-pollux_instructions-0206", "prediction": "Перефразировать текст", "confidence": 0.9990004029466626, "winning_probability": 0.9991253525783298, "input_tokens": 1028, "elapsed_seconds": 10.651}
+{"id": "topics6-headline-0032", "prediction": "спорт", "confidence": 0.938081012216327, "winning_probability": 0.9484008435136059, "input_tokens": 560, "elapsed_seconds": 6.2928}
+{"id": "domain18-massive_scenario-0119", "prediction": "social", "confidence": 0.9839396043574233, "winning_probability": 0.9859471538127454, "input_tokens": 502, "elapsed_seconds": 5.4435}
+{"id": "emotion_choice-cedr-0122", "prediction": "нет эмоции", "confidence": 0.985649171379238, "winning_probability": 0.988040976149365, "input_tokens": 515, "elapsed_seconds": 5.3355}
+{"id": "entity_sentiment-rusentne-2078", "prediction": "Положительная", "confidence": 0.6310817891780556, "winning_probability": 0.7540545261187037, "input_tokens": 627, "elapsed_seconds": 6.6248}
+{"id": "grnti28-grnti-0040", "prediction": "Экономика и экономические науки", "confidence": 0.8408871708686128, "winning_probability": 0.8607762745100361, "input_tokens": 826, "elapsed_seconds": 9.1945}
+{"id": "intents60-massive_intent-0039", "prediction": "play_podcasts", "confidence": 0.9995729646778251, "winning_probability": 0.9996263440930969, "input_tokens": 537, "elapsed_seconds": 6.3607}
+{"id": "oecd29-oecd-0024", "prediction": "Науки о здоровье", "confidence": 0.7625183284450786, "winning_probability": 0.7922035373894438, "input_tokens": 797, "elapsed_seconds": 8.1495}
+{"id": "sentiment3-rureviews-0065", "prediction": "negative", "confidence": 0.9986046913615038, "winning_probability": 0.9990697942410026, "input_tokens": 443, "elapsed_seconds": 4.6118}
+{"id": "sentiment_film3-kinopoisk-0055", "prediction": "Bad", "confidence": 0.9837679257315556, "winning_probability": 0.9891786171543704, "input_tokens": 877, "elapsed_seconds": 9.5731}
+{"id": "task_type35-pollux_instructions-0037", "prediction": "Выделить из текста", "confidence": 0.9986255394243174, "winning_probability": 0.9987973469962778, "input_tokens": 894, "elapsed_seconds": 9.8878}
+{"id": "topics6-headline-0096", "prediction": "экономика", "confidence": 0.9887538104749359, "winning_probability": 0.99062817539578, "input_tokens": 559, "elapsed_seconds": 5.8223}
+{"id": "domain18-massive_scenario-0066", "prediction": "alarm", "confidence": 0.996676239548907, "winning_probability": 0.9970917096052937, "input_tokens": 497, "elapsed_seconds": 5.2703}
+{"id": "emotion_choice-cedr-0111", "prediction": "злость", "confidence": 0.7811301490227646, "winning_probability": 0.8176084575189705, "input_tokens": 546, "elapsed_seconds": 5.8337}
+{"id": "entity_sentiment-rusentne-2006", "prediction": "Отрицательная", "confidence": 0.7964871128004359, "winning_probability": 0.8643247418669573, "input_tokens": 603, "elapsed_seconds": 6.6631}
+{"id": "grnti28-grnti-0055", "prediction": "Языкознание", "confidence": 0.9900338244297389, "winning_probability": 0.9912795963760215, "input_tokens": 982, "elapsed_seconds": 35.5285}
+{"id": "intents60-massive_intent-0029", "prediction": "email_sendemail", "confidence": 0.9995876879645186, "winning_probability": 0.9996392269689538, "input_tokens": 539, "elapsed_seconds": 19.4674}
+{"id": "oecd29-oecd-0032", "prediction": "Сельское хозяйство, лесное хозяйство, рыбное хозяйство", "confidence": 0.9338314037670185, "winning_probability": 0.9421024782961411, "input_tokens": 783, "elapsed_seconds": 8.682}
+{"id": "sentiment3-rureviews-0013", "prediction": "negative", "confidence": 0.9922504088706602, "winning_probability": 0.9948336059137735, "input_tokens": 440, "elapsed_seconds": 18.1687}
+{"id": "sentiment_film3-kinopoisk-0065", "prediction": "Bad", "confidence": 0.9717257118980345, "winning_probability": 0.9811504745986898, "input_tokens": 715, "elapsed_seconds": 17.3877}
+{"id": "task_type35-pollux_instructions-0027", "prediction": "Проверить факт", "confidence": 0.9056166304858672, "winning_probability": 0.9174145516751337, "input_tokens": 602, "elapsed_seconds": 7.1993}
+{"id": "topics6-headline-0084", "prediction": "происшествия", "confidence": 0.9842421128827019, "winning_probability": 0.9868684274022516, "input_tokens": 564, "elapsed_seconds": 6.1071}
+{"id": "domain18-massive_scenario-0034", "prediction": "iot", "confidence": 0.9995332419948658, "winning_probability": 0.9995915867455076, "input_tokens": 512, "elapsed_seconds": 5.7075}
+{"id": "emotion_choice-cedr-0102", "prediction": "грусть", "confidence": 0.9821347558683347, "winning_probability": 0.9851122965569455, "input_tokens": 515, "elapsed_seconds": 5.5899}
+{"id": "entity_sentiment-rusentne-2069", "prediction": "Нейтральная", "confidence": 0.9401265047588703, "winning_probability": 0.9600843365059135, "input_tokens": 602, "elapsed_seconds": 6.6688}
+{"id": "grnti28-grnti-0073", "prediction": "Медицина и здравоохранение", "confidence": 0.9982730899467305, "winning_probability": 0.9984889537033892, "input_tokens": 738, "elapsed_seconds": 7.9401}
+{"id": "intents60-massive_intent-0091", "prediction": "audio_volume_mute", "confidence": 0.9995396507706323, "winning_probability": 0.9995971944243033, "input_tokens": 536, "elapsed_seconds": 5.7492}
+{"id": "oecd29-oecd-0043", "prediction": "Клиническая медицина", "confidence": 0.9959262770723744, "winning_probability": 0.9964354924383275, "input_tokens": 678, "elapsed_seconds": 7.6469}
+{"id": "sentiment3-rureviews-0033", "prediction": "positive", "confidence": 0.9842884774043688, "winning_probability": 0.9895256516029126, "input_tokens": 478, "elapsed_seconds": 4.9179}
+{"id": "sentiment_film3-kinopoisk-0062", "prediction": "Bad", "confidence": 0.4537275659761596, "winning_probability": 0.6358183773174397, "input_tokens": 741, "elapsed_seconds": 7.7705}
+{"id": "task_type35-pollux_instructions-0022", "prediction": "Перевод на русский или английский", "confidence": 0.9991221347015236, "winning_probability": 0.9992318678638331, "input_tokens": 610, "elapsed_seconds": 6.655}
+{"id": "topics6-headline-0079", "prediction": "культура", "confidence": 0.9916651510643939, "winning_probability": 0.9930542925536616, "input_tokens": 561, "elapsed_seconds": 6.215}
+{"id": "domain18-massive_scenario-0002", "prediction": "email", "confidence": 0.9927122220644219, "winning_probability": 0.9936231943063691, "input_tokens": 506, "elapsed_seconds": 5.2976}
+{"id": "emotion_choice-cedr-0134", "prediction": "страх", "confidence": 0.9770815738056349, "winning_probability": 0.9809013115046957, "input_tokens": 532, "elapsed_seconds": 5.8731}
+{"id": "entity_sentiment-rusentne-2034", "prediction": "Положительная", "confidence": 0.9066038084338709, "winning_probability": 0.9377358722892474, "input_tokens": 592, "elapsed_seconds": 5.9129}
+{"id": "grnti28-grnti-0059", "prediction": "Растениеводство", "confidence": 0.8093600034911194, "winning_probability": 0.8331900030547295, "input_tokens": 861, "elapsed_seconds": 9.1514}
+{"id": "intents60-massive_intent-0003", "prediction": "general_quirky", "confidence": 0.9958242800455868, "winning_probability": 0.9963462450398884, "input_tokens": 532, "elapsed_seconds": 6.0401}
+{"id": "oecd29-oecd-0046", "prediction": "Право", "confidence": 0.9886767102449353, "winning_probability": 0.9900921214643184, "input_tokens": 753, "elapsed_seconds": 7.9872}
+{"id": "sentiment3-rureviews-0097", "prediction": "neutral", "confidence": 0.6647715595460931, "winning_probability": 0.7765143730307288, "input_tokens": 452, "elapsed_seconds": 4.8066}
+{"id": "sentiment_film3-kinopoisk-0018", "prediction": "Bad", "confidence": 0.7289257818120335, "winning_probability": 0.8192838545413557, "input_tokens": 746, "elapsed_seconds": 8.2908}
+{"id": "task_type35-pollux_instructions-0018", "prediction": "Составить план текста", "confidence": 0.5959618430809783, "winning_probability": 0.646466612695856, "input_tokens": 623, "elapsed_seconds": 6.7573}
+{"id": "topics6-headline-0047", "prediction": "спорт", "confidence": 0.990136235788495, "winning_probability": 0.9917801964904125, "input_tokens": 569, "elapsed_seconds": 5.8668}
+{"id": "domain18-massive_scenario-0020", "prediction": "transport", "confidence": 0.9981879674664148, "winning_probability": 0.9984144715331129, "input_tokens": 518, "elapsed_seconds": 5.3824}
+{"id": "emotion_choice-cedr-0103", "prediction": "грусть", "confidence": 0.9918260946931454, "winning_probability": 0.9931884122442879, "input_tokens": 509, "elapsed_seconds": 5.3348}
+{"id": "entity_sentiment-rusentne-2005", "prediction": "Нейтральная", "confidence": 0.7217882208706534, "winning_probability": 0.8145254805804356, "input_tokens": 619, "elapsed_seconds": 6.6919}
+{"id": "grnti28-grnti-0027", "prediction": "Искусство. Искусствоведение", "confidence": 0.9640008661303152, "winning_probability": 0.9685007578640258, "input_tokens": 762, "elapsed_seconds": 8.3229}
+{"id": "intents60-massive_intent-0040", "prediction": "music_likeness", "confidence": 0.9996570306043221, "winning_probability": 0.9996999017787819, "input_tokens": 550, "elapsed_seconds": 5.7706}
+{"id": "oecd29-oecd-0060", "prediction": "Право", "confidence": 0.9980563147507916, "winning_probability": 0.9982992754069426, "input_tokens": 835, "elapsed_seconds": 8.5442}
+{"id": "sentiment3-rureviews-0042", "prediction": "negative", "confidence": 0.9981589036157309, "winning_probability": 0.9987726024104873, "input_tokens": 476, "elapsed_seconds": 4.975}
+{"id": "sentiment_film3-kinopoisk-0022", "prediction": "Bad", "confidence": 0.9883135434392817, "winning_probability": 0.9922090289595211, "input_tokens": 456, "elapsed_seconds": 4.8391}
+{"id": "task_type35-pollux_instructions-0017", "prediction": "Написать художественный текст", "confidence": 0.9962841955135469, "winning_probability": 0.9967486710743535, "input_tokens": 606, "elapsed_seconds": 6.7193}
+{"id": "topics6-headline-0093", "prediction": "экономика", "confidence": 0.9849454483905219, "winning_probability": 0.9874545403254349, "input_tokens": 583, "elapsed_seconds": 6.0224}
+{"id": "domain18-massive_scenario-0109", "prediction": "iot", "confidence": 0.9847007364440878, "winning_probability": 0.9866131443885768, "input_tokens": 504, "elapsed_seconds": 4.9969}
+{"id": "emotion_choice-cedr-0028", "prediction": "радость", "confidence": 0.8382860914522662, "winning_probability": 0.8652384095435551, "input_tokens": 535, "elapsed_seconds": 5.657}
+{"id": "entity_sentiment-rusentne-2017", "prediction": "Нейтральная", "confidence": 0.9077641672334322, "winning_probability": 0.9385094448222882, "input_tokens": 608, "elapsed_seconds": 6.4176}
+{"id": "grnti28-grnti-0080", "prediction": "Психология", "confidence": 0.9929999105457467, "winning_probability": 0.9938749217275283, "input_tokens": 790, "elapsed_seconds": 7.9709}
+{"id": "intents60-massive_intent-0024", "prediction": "play_audiobook", "confidence": 0.9866824861894925, "winning_probability": 0.988347175415806, "input_tokens": 541, "elapsed_seconds": 6.2244}
+{"id": "oecd29-oecd-0102", "prediction": "Биологические науки", "confidence": 0.9930808841879567, "winning_probability": 0.9939457736644621, "input_tokens": 743, "elapsed_seconds": 7.5515}
+{"id": "sentiment3-rureviews-0005", "prediction": "positive", "confidence": 0.9971929633266386, "winning_probability": 0.9981286422177592, "input_tokens": 419, "elapsed_seconds": 4.1349}
+{"id": "sentiment_film3-kinopoisk-0019", "prediction": "Bad", "confidence": 0.3496979049165799, "winning_probability": 0.5664652699443866, "input_tokens": 828, "elapsed_seconds": 8.6492}
+{"id": "task_type35-pollux_instructions-0043", "prediction": "Изменить код", "confidence": 0.9941262704009528, "winning_probability": 0.9948604866008337, "input_tokens": 637, "elapsed_seconds": 6.7158}
+{"id": "topics6-headline-0026", "prediction": "политика", "confidence": 0.9801498436492928, "winning_probability": 0.9834582030410773, "input_tokens": 571, "elapsed_seconds": 5.7418}
+{"id": "domain18-massive_scenario-0053", "prediction": "cooking", "confidence": 0.9937577656219903, "winning_probability": 0.9945380449192415, "input_tokens": 508, "elapsed_seconds": 4.9403}
+{"id": "emotion_choice-cedr-0000", "prediction": "грусть", "confidence": 0.6712541495441983, "winning_probability": 0.7260451246201652, "input_tokens": 515, "elapsed_seconds": 5.5022}
+{"id": "entity_sentiment-rusentne-2030", "prediction": "Положительная", "confidence": 0.9709154328032835, "winning_probability": 0.9806102885355223, "input_tokens": 600, "elapsed_seconds": 6.5828}
+{"id": "grnti28-grnti-0046", "prediction": "Строительство. Архитектура", "confidence": 0.9834405716556086, "winning_probability": 0.9855105001986575, "input_tokens": 853, "elapsed_seconds": 9.1544}
+{"id": "intents60-massive_intent-0072", "prediction": "takeaway_order", "confidence": 0.999936806586523, "winning_probability": 0.9999447057632076, "input_tokens": 543, "elapsed_seconds": 5.7979}
+{"id": "oecd29-oecd-0033", "prediction": "Экономика и бизнес", "confidence": 0.9160025666852586, "winning_probability": 0.9265022458496013, "input_tokens": 689, "elapsed_seconds": 7.3009}
+{"id": "sentiment3-rureviews-0008", "prediction": "positive", "confidence": 0.9991791290990403, "winning_probability": 0.9994527527326935, "input_tokens": 498, "elapsed_seconds": 5.579}
+{"id": "sentiment_film3-kinopoisk-0084", "prediction": "Good", "confidence": 0.9989140470138526, "winning_probability": 0.9992760313425684, "input_tokens": 1023, "elapsed_seconds": 11.0763}
+{"id": "task_type35-pollux_instructions-0046", "prediction": "Написать инструкцию", "confidence": 0.7985821515642254, "winning_probability": 0.8237593826186972, "input_tokens": 626, "elapsed_seconds": 6.5734}
+{"id": "topics6-headline-0017", "prediction": "политика", "confidence": 0.5601069832188931, "winning_probability": 0.6334224860157442, "input_tokens": 561, "elapsed_seconds": 6.4932}
+{"id": "domain18-massive_scenario-0056", "prediction": "calendar", "confidence": 0.9571931922355946, "winning_probability": 0.9625440432061453, "input_tokens": 502, "elapsed_seconds": 5.2514}
+{"id": "emotion_choice-cedr-0033", "prediction": "радость", "confidence": 0.9929029014728965, "winning_probability": 0.9940857512274137, "input_tokens": 516, "elapsed_seconds": 5.423}
+{"id": "entity_sentiment-rusentne-2140", "prediction": "Нейтральная", "confidence": 0.7356518425410496, "winning_probability": 0.8237678950273665, "input_tokens": 578, "elapsed_seconds": 6.3923}
+{"id": "grnti28-grnti-0103", "prediction": "Автоматика. Вычислительная техника", "confidence": 0.9212285363317594, "winning_probability": 0.9310749692902894, "input_tokens": 713, "elapsed_seconds": 7.6983}
+{"id": "intents60-massive_intent-0051", "prediction": "recommendation_locations", "confidence": 0.995822110638008, "winning_probability": 0.996344346808257, "input_tokens": 546, "elapsed_seconds": 5.9694}
+{"id": "oecd29-oecd-0073", "prediction": "Технологии материалов", "confidence": 0.9586904733502857, "winning_probability": 0.9638541641814999, "input_tokens": 684, "elapsed_seconds": 7.3918}
+{"id": "sentiment3-rureviews-0035", "prediction": "positive", "confidence": 0.9992388937057392, "winning_probability": 0.9994925958038261, "input_tokens": 442, "elapsed_seconds": 4.4054}
+{"id": "sentiment_film3-kinopoisk-0078", "prediction": "Good", "confidence": 0.9975766592180414, "winning_probability": 0.9983844394786943, "input_tokens": 571, "elapsed_seconds": 6.0997}
+{"id": "task_type35-pollux_instructions-0049", "prediction": "Написать официально-деловой текст", "confidence": 0.972072154232974, "winning_probability": 0.9755631349538523, "input_tokens": 637, "elapsed_seconds": 6.7336}
+{"id": "topics6-headline-0082", "prediction": "политика", "confidence": 0.9789478942445086, "winning_probability": 0.9824565785370905, "input_tokens": 561, "elapsed_seconds": 6.2992}
+{"id": "domain18-massive_scenario-0043", "prediction": "takeaway", "confidence": 0.9961308908362352, "winning_probability": 0.9966145294817058, "input_tokens": 504, "elapsed_seconds": 5.3222}
+{"id": "emotion_choice-cedr-0113", "prediction": "злость", "confidence": 0.9987679445709836, "winning_probability": 0.9989732871424863, "input_tokens": 506, "elapsed_seconds": 5.2438}
+{"id": "entity_sentiment-rusentne-2164", "prediction": "Отрицательная", "confidence": 0.7669322657178832, "winning_probability": 0.8446215104785888, "input_tokens": 614, "elapsed_seconds": 6.8343}
+{"id": "grnti28-grnti-0005", "prediction": "Литература. Литературоведение. Устное народное творчество", "confidence": 0.8041842836815996, "winning_probability": 0.8286612482213996, "input_tokens": 859, "elapsed_seconds": 9.3446}
+{"id": "intents60-massive_intent-0077", "prediction": "iot_hue_lighton", "confidence": 0.9998582605962466, "winning_probability": 0.9998759780217158, "input_tokens": 546, "elapsed_seconds": 6.2316}
+{"id": "oecd29-oecd-0017", "prediction": "Право", "confidence": 0.9732141526761919, "winning_probability": 0.9765623835916679, "input_tokens": 990, "elapsed_seconds": 11.1818}
+{"id": "sentiment3-rureviews-0081", "prediction": "neutral", "confidence": 0.6381815421738837, "winning_probability": 0.7587876947825891, "input_tokens": 606, "elapsed_seconds": 6.5198}
+{"id": "sentiment_film3-kinopoisk-0038", "prediction": "Bad", "confidence": 0.9815071600318078, "winning_probability": 0.9876714400212053, "input_tokens": 573, "elapsed_seconds": 6.1674}
+{"id": "task_type35-pollux_instructions-0015", "prediction": "Написать официально-деловой текст", "confidence": 0.9272029890560696, "winning_probability": 0.9363026154240609, "input_tokens": 649, "elapsed_seconds": 7.3075}
+{"id": "topics6-headline-0001", "prediction": "происшествия", "confidence": 0.9220004622020352, "winning_probability": 0.9350003851683627, "input_tokens": 568, "elapsed_seconds": 6.5421}
+{"id": "domain18-massive_scenario-0100", "prediction": "audio", "confidence": 0.9454116209212886, "winning_probability": 0.9522351683061275, "input_tokens": 500, "elapsed_seconds": 5.6278}
+{"id": "emotion_choice-cedr-0045", "prediction": "удивление", "confidence": 0.9828061383690585, "winning_probability": 0.9856717819742155, "input_tokens": 518, "elapsed_seconds": 5.653}
+{"id": "entity_sentiment-rusentne-2061", "prediction": "Нейтральная", "confidence": 0.9752319545111352, "winning_probability": 0.9834879696740901, "input_tokens": 585, "elapsed_seconds": 6.5643}
+{"id": "grnti28-grnti-0057", "prediction": "Культура. Культурология", "confidence": 0.894264123879371, "winning_probability": 0.9074811083944496, "input_tokens": 865, "elapsed_seconds": 9.7599}
+{"id": "intents60-massive_intent-0094", "prediction": "calendar_set", "confidence": 0.9949188830888743, "winning_probability": 0.995554022702765, "input_tokens": 541, "elapsed_seconds": 5.9676}
+{"id": "oecd29-oecd-0104", "prediction": "Ветеринарные науки", "confidence": 0.992763523202694, "winning_probability": 0.9936680828023573, "input_tokens": 697, "elapsed_seconds": 7.473}
+{"id": "sentiment3-rureviews-0057", "prediction": "positive", "confidence": 0.9992047422000937, "winning_probability": 0.9994698281333959, "input_tokens": 428, "elapsed_seconds": 4.7715}
+{"id": "sentiment_film3-kinopoisk-0113", "prediction": "Bad", "confidence": 0.9991282675675325, "winning_probability": 0.9994188450450217, "input_tokens": 1002, "elapsed_seconds": 10.7072}
+{"id": "task_type35-pollux_instructions-0207", "prediction": "Перефразировать текст", "confidence": 0.9376848362041293, "winning_probability": 0.9454742316786132, "input_tokens": 843, "elapsed_seconds": 9.491}
+{"id": "topics6-headline-0078", "prediction": "политика", "confidence": 0.9837704423411598, "winning_probability": 0.9864753686176332, "input_tokens": 567, "elapsed_seconds": 6.432}
+{"id": "domain18-massive_scenario-0102", "prediction": "lists", "confidence": 0.997976177698429, "winning_probability": 0.9982291554861253, "input_tokens": 508, "elapsed_seconds": 5.1747}
+{"id": "emotion_choice-cedr-0023", "prediction": "нет эмоции", "confidence": 0.9743923021442065, "winning_probability": 0.9786602517868387, "input_tokens": 545, "elapsed_seconds": 13.9442}
+{"id": "entity_sentiment-rusentne-2160", "prediction": "Нейтральная", "confidence": 0.46659035358686085, "winning_probability": 0.6443935690579072, "input_tokens": 595, "elapsed_seconds": 6.6801}
+{"id": "grnti28-grnti-0088", "prediction": "Биология", "confidence": 0.5807997685634142, "winning_probability": 0.6331997974929874, "input_tokens": 866, "elapsed_seconds": 28.1844}
+{"id": "intents60-massive_intent-0097", "prediction": "audio_volume_other", "confidence": 0.8121300169086786, "winning_probability": 0.8356137647950937, "input_tokens": 550, "elapsed_seconds": 6.2211}
+{"id": "oecd29-oecd-0058", "prediction": "Математика", "confidence": 0.9734611342503328, "winning_probability": 0.9767784924690411, "input_tokens": 705, "elapsed_seconds": 20.1931}
+{"id": "sentiment3-rureviews-0053", "prediction": "negative", "confidence": 0.9855762969059081, "winning_probability": 0.9903841979372722, "input_tokens": 432, "elapsed_seconds": 4.5455}
+{"id": "sentiment_film3-kinopoisk-0053", "prediction": "Good", "confidence": 0.9980560342907936, "winning_probability": 0.9987040228605292, "input_tokens": 592, "elapsed_seconds": 6.2979}
+{"id": "task_type35-pollux_instructions-0211", "prediction": "Угадать объект по описанию", "confidence": 0.9992148830173037, "winning_probability": 0.9993130226401407, "input_tokens": 631, "elapsed_seconds": 17.2253}
+{"id": "topics6-headline-0035", "prediction": "политика", "confidence": 0.9737958097793817, "winning_probability": 0.9781631748161514, "input_tokens": 563, "elapsed_seconds": 6.5253}
+{"id": "domain18-massive_scenario-0113", "prediction": "weather", "confidence": 0.9937352626866912, "winning_probability": 0.9945183548508548, "input_tokens": 511, "elapsed_seconds": 5.7016}
+{"id": "emotion_choice-cedr-0020", "prediction": "страх", "confidence": 0.5950645765711523, "winning_probability": 0.6625538138092936, "input_tokens": 506, "elapsed_seconds": 6.7156}
+{"id": "entity_sentiment-rusentne-2100", "prediction": "Нейтральная", "confidence": 0.792086838273812, "winning_probability": 0.8613912255158747, "input_tokens": 579, "elapsed_seconds": 40.7909}
+{"id": "grnti28-grnti-0025", "prediction": "Государство и право. Юридические науки", "confidence": 0.9804933899209819, "winning_probability": 0.9829317161808592, "input_tokens": 784, "elapsed_seconds": 8.267}
+{"id": "intents60-massive_intent-0041", "prediction": "datetime_convert", "confidence": 0.9951184443990995, "winning_probability": 0.995728638849212, "input_tokens": 544, "elapsed_seconds": 5.9944}
+{"id": "oecd29-oecd-0014", "prediction": "Науки о здоровье", "confidence": 0.6788611866510817, "winning_probability": 0.7190035383196965, "input_tokens": 978, "elapsed_seconds": 10.4209}
+{"id": "sentiment3-rureviews-0000", "prediction": "neutral", "confidence": 0.5872682456993452, "winning_probability": 0.7248454971328968, "input_tokens": 446, "elapsed_seconds": 5.0238}
+{"id": "sentiment_film3-kinopoisk-0056", "prediction": "Good", "confidence": 0.4086199764153977, "winning_probability": 0.6057466509435985, "input_tokens": 778, "elapsed_seconds": 43.4167}
+{"id": "task_type35-pollux_instructions-0039", "prediction": "Дать совет", "confidence": 0.9795775787637307, "winning_probability": 0.9821303814182644, "input_tokens": 652, "elapsed_seconds": 6.9649}
+{"id": "topics6-headline-0119", "prediction": "культура", "confidence": 0.9928912539922607, "winning_probability": 0.9940760449935506, "input_tokens": 554, "elapsed_seconds": 5.8551}
+{"id": "domain18-massive_scenario-0022", "prediction": "qa", "confidence": 0.9580437761244668, "winning_probability": 0.9632883041089084, "input_tokens": 503, "elapsed_seconds": 5.7118}
+{"id": "emotion_choice-cedr-0014", "prediction": "злость", "confidence": 0.9686863723543889, "winning_probability": 0.9739053102953241, "input_tokens": 543, "elapsed_seconds": 5.954}
+{"id": "entity_sentiment-rusentne-2107", "prediction": "Нейтральная", "confidence": 0.9125419672208968, "winning_probability": 0.9416946448139313, "input_tokens": 625, "elapsed_seconds": 6.9247}
+{"id": "grnti28-grnti-0058", "prediction": "Биология", "confidence": 0.9956968603077794, "winning_probability": 0.996234752769307, "input_tokens": 988, "elapsed_seconds": 10.3347}
+{"id": "intents60-massive_intent-0114", "prediction": "play_game", "confidence": 0.999716578669022, "winning_probability": 0.9997520063353942, "input_tokens": 535, "elapsed_seconds": 6.4206}
+{"id": "oecd29-oecd-0066", "prediction": "Социологические науки", "confidence": 0.9270013634143405, "winning_probability": 0.936126192987548, "input_tokens": 689, "elapsed_seconds": 7.8506}
+{"id": "sentiment3-rureviews-0004", "prediction": "negative", "confidence": 0.8668346970581933, "winning_probability": 0.9112231313721288, "input_tokens": 403, "elapsed_seconds": 4.6482}
+{"id": "sentiment_film3-kinopoisk-0110", "prediction": "Bad", "confidence": 0.8955929459315495, "winning_probability": 0.9303952972876998, "input_tokens": 666, "elapsed_seconds": 7.2169}
+{"id": "task_type35-pollux_instructions-0004", "prediction": "Прикладной брейншторминг", "confidence": 0.298378857480276, "winning_probability": 0.38608150029524146, "input_tokens": 643, "elapsed_seconds": 6.9038}
+{"id": "topics6-headline-0065", "prediction": "происшествия", "confidence": 0.4949733507441527, "winning_probability": 0.5791444589534606, "input_tokens": 569, "elapsed_seconds": 6.5657}
+{"id": "domain18-massive_scenario-0017", "prediction": "play", "confidence": 0.998092670857725, "winning_probability": 0.9983310870005094, "input_tokens": 519, "elapsed_seconds": 5.5908}
+{"id": "emotion_choice-cedr-0118", "prediction": "нет эмоции", "confidence": 0.40217235468188867, "winning_probability": 0.5018102955682405, "input_tokens": 528, "elapsed_seconds": 5.799}
+{"id": "entity_sentiment-rusentne-2156", "prediction": "Нейтральная", "confidence": 0.9560705787601544, "winning_probability": 0.9707137191734364, "input_tokens": 595, "elapsed_seconds": 6.5784}
+{"id": "grnti28-grnti-0081", "prediction": "Транспорт", "confidence": 0.9531083974018216, "winning_probability": 0.9589698477265939, "input_tokens": 1010, "elapsed_seconds": 12.6489}
+{"id": "intents60-massive_intent-0109", "prediction": "audio_volume_up", "confidence": 0.994600438185378, "winning_probability": 0.9952753834122058, "input_tokens": 528, "elapsed_seconds": 6.1899}
+{"id": "oecd29-oecd-0055", "prediction": "Электротехника, электронная техника, информационные технологии", "confidence": 0.9421960768746418, "winning_probability": 0.9494215672653116, "input_tokens": 971, "elapsed_seconds": 15.3465}
+{"id": "sentiment3-rureviews-0108", "prediction": "positive", "confidence": 0.9980571651965943, "winning_probability": 0.9987047767977295, "input_tokens": 417, "elapsed_seconds": 7.7197}
+{"id": "sentiment_film3-kinopoisk-0071", "prediction": "Good", "confidence": 0.9980045388345641, "winning_probability": 0.9986696925563762, "input_tokens": 859, "elapsed_seconds": 14.4412}
+{"id": "task_type35-pollux_instructions-0035", "prediction": "Анализ данных", "confidence": 0.9933990849445138, "winning_probability": 0.9942241993264496, "input_tokens": 699, "elapsed_seconds": 12.8107}
+{"id": "topics6-headline-0118", "prediction": "наука", "confidence": 0.9657385794829022, "winning_probability": 0.9714488162357519, "input_tokens": 565, "elapsed_seconds": 14.0494}
+{"id": "domain18-massive_scenario-0112", "prediction": "news", "confidence": 0.9824566776884367, "winning_probability": 0.9846495929773821, "input_tokens": 509, "elapsed_seconds": 12.0236}
+{"id": "emotion_choice-cedr-0116", "prediction": "нет эмоции", "confidence": 0.9824842513967073, "winning_probability": 0.9854035428305894, "input_tokens": 518, "elapsed_seconds": 32.2258}
+{"id": "entity_sentiment-rusentne-2058", "prediction": "Нейтральная", "confidence": 0.9407944179480532, "winning_probability": 0.9605296119653689, "input_tokens": 639, "elapsed_seconds": 31.9347}
+{"id": "grnti28-grnti-0079", "prediction": "Химия", "confidence": 0.9873298041990963, "winning_probability": 0.9889135786742093, "input_tokens": 1010, "elapsed_seconds": 57.7304}
+{"id": "intents60-massive_intent-0069", "prediction": "lists_createoradd", "confidence": 0.9981998554325427, "winning_probability": 0.9984248735034749, "input_tokens": 533, "elapsed_seconds": 65.7777}
+{"id": "oecd29-oecd-0050", "prediction": "Механика и машиностроение", "confidence": 0.95311169971946, "winning_probability": 0.9589727372545275, "input_tokens": 742, "elapsed_seconds": 42.1024}
+{"id": "sentiment3-rureviews-0049", "prediction": "negative", "confidence": 0.8005024308304822, "winning_probability": 0.8670016205536548, "input_tokens": 415, "elapsed_seconds": 16.7064}
+{"id": "sentiment_film3-kinopoisk-0068", "prediction": "Good", "confidence": 0.946405963011299, "winning_probability": 0.9642706420075327, "input_tokens": 686, "elapsed_seconds": 53.8803}
+{"id": "task_type35-pollux_instructions-0212", "prediction": "Дать рекомендации", "confidence": 0.85833421851931, "winning_probability": 0.8760424412043962, "input_tokens": 669, "elapsed_seconds": 119.3292}
+{"id": "topics6-headline-0073", "prediction": "политика", "confidence": 0.880772074584918, "winning_probability": 0.9006433954874317, "input_tokens": 565, "elapsed_seconds": 6.0895}
+{"id": "domain18-massive_scenario-0074", "prediction": "alarm", "confidence": 0.9955857637423301, "winning_probability": 0.9961375432745389, "input_tokens": 508, "elapsed_seconds": 5.1523}
+{"id": "emotion_choice-cedr-0040", "prediction": "страх", "confidence": 0.9729676709410571, "winning_probability": 0.9774730591175476, "input_tokens": 510, "elapsed_seconds": 17.7186}
+{"id": "entity_sentiment-rusentne-2089", "prediction": "Нейтральная", "confidence": 0.8850943477850672, "winning_probability": 0.9233962318567116, "input_tokens": 573, "elapsed_seconds": 7.3846}
+{"id": "grnti28-grnti-0048", "prediction": "Социология", "confidence": 0.903452047965251, "winning_probability": 0.9155205419695946, "input_tokens": 852, "elapsed_seconds": 12.3261}
+{"id": "intents60-massive_intent-0010", "prediction": "qa_definition", "confidence": 0.9963408429750364, "winning_probability": 0.9967982376031569, "input_tokens": 540, "elapsed_seconds": 5.5196}
+{"id": "oecd29-oecd-0049", "prediction": "Энергетика и рациональное природопользование", "confidence": 0.5638103748716466, "winning_probability": 0.6183340780126908, "input_tokens": 820, "elapsed_seconds": 8.4514}
+{"id": "sentiment3-rureviews-0059", "prediction": "positive", "confidence": 0.9658905045690462, "winning_probability": 0.9772603363793642, "input_tokens": 575, "elapsed_seconds": 5.8218}
+{"id": "sentiment_film3-kinopoisk-0094", "prediction": "Neutral", "confidence": 0.6182565217107835, "winning_probability": 0.745504347807189, "input_tokens": 619, "elapsed_seconds": 6.5149}
+{"id": "task_type35-pollux_instructions-0025", "prediction": "Прикладной брейншторминг", "confidence": 0.9095451390823045, "winning_probability": 0.9208519966970165, "input_tokens": 635, "elapsed_seconds": 6.6475}
+{"id": "topics6-headline-0101", "prediction": "культура", "confidence": 0.9894941226156261, "winning_probability": 0.9912451021796884, "input_tokens": 571, "elapsed_seconds": 5.9167}
+{"id": "domain18-massive_scenario-0106", "prediction": "music", "confidence": 0.9899121993091496, "winning_probability": 0.9911731743955059, "input_tokens": 505, "elapsed_seconds": 5.2501}
+{"id": "emotion_choice-cedr-0137", "prediction": "страх", "confidence": 0.5671578588911912, "winning_probability": 0.6392982157426593, "input_tokens": 519, "elapsed_seconds": 5.2461}
+{"id": "entity_sentiment-rusentne-2152", "prediction": "Нейтральная", "confidence": 0.24741297110256957, "winning_probability": 0.4982753140683797, "input_tokens": 597, "elapsed_seconds": 6.6364}
+{"id": "grnti28-grnti-0022", "prediction": "Математика", "confidence": 0.9993251744785449, "winning_probability": 0.9994095276687267, "input_tokens": 708, "elapsed_seconds": 7.9829}
+{"id": "intents60-massive_intent-0101", "prediction": "calendar_remove", "confidence": 0.9992367237652005, "winning_probability": 0.9993321332945504, "input_tokens": 539, "elapsed_seconds": 5.5918}
+{"id": "oecd29-oecd-0039", "prediction": "Науки о Земле и смежные экологические науки", "confidence": 0.9943983970993484, "winning_probability": 0.9950985974619299, "input_tokens": 830, "elapsed_seconds": 8.8174}
+{"id": "sentiment3-rureviews-0072", "prediction": "negative", "confidence": 0.9966309944363159, "winning_probability": 0.9977539962908774, "input_tokens": 418, "elapsed_seconds": 4.3539}
+{"id": "sentiment_film3-kinopoisk-0079", "prediction": "Good", "confidence": 0.9946370502755655, "winning_probability": 0.9964247001837103, "input_tokens": 454, "elapsed_seconds": 4.9509}
+{"id": "task_type35-pollux_instructions-0021", "prediction": "Оценить текст", "confidence": 0.9889813949041217, "winning_probability": 0.9903587205411065, "input_tokens": 932, "elapsed_seconds": 10.0595}
+{"id": "topics6-headline-0042", "prediction": "экономика", "confidence": 0.3275235032889643, "winning_probability": 0.43960291940747026, "input_tokens": 560, "elapsed_seconds": 5.9112}
+{"id": "domain18-massive_scenario-0124", "prediction": "iot", "confidence": 0.9976723355877083, "winning_probability": 0.9979632936392447, "input_tokens": 511, "elapsed_seconds": 5.2881}
+{"id": "emotion_choice-cedr-0128", "prediction": "радость", "confidence": 0.6477861824360381, "winning_probability": 0.7064884853633651, "input_tokens": 543, "elapsed_seconds": 5.943}
+{"id": "entity_sentiment-rusentne-2074", "prediction": "Нейтральная", "confidence": 0.9031024085803085, "winning_probability": 0.9354016057202057, "input_tokens": 603, "elapsed_seconds": 7.2064}
+{"id": "grnti28-grnti-0091", "prediction": "Машиностроение", "confidence": 0.7311976656310097, "winning_probability": 0.7647979574271335, "input_tokens": 1017, "elapsed_seconds": 10.2975}
+{"id": "intents60-massive_intent-0007", "prediction": "play_radio", "confidence": 0.997153543235935, "winning_probability": 0.9975093503314431, "input_tokens": 539, "elapsed_seconds": 5.7228}
+{"id": "oecd29-oecd-0072", "prediction": "Науки об образовании", "confidence": 0.9951443747586295, "winning_probability": 0.9957513279138008, "input_tokens": 768, "elapsed_seconds": 7.8889}
+{"id": "sentiment3-rureviews-0061", "prediction": "neutral", "confidence": 0.7577049264152118, "winning_probability": 0.8384699509434747, "input_tokens": 492, "elapsed_seconds": 5.3352}
+{"id": "sentiment_film3-kinopoisk-0089", "prediction": "Bad", "confidence": 0.9809470241657101, "winning_probability": 0.9872980161104735, "input_tokens": 706, "elapsed_seconds": 7.3635}
+{"id": "task_type35-pollux_instructions-0047", "prediction": "Написать код", "confidence": 0.9960628812022987, "winning_probability": 0.9965550210520113, "input_tokens": 638, "elapsed_seconds": 6.8311}
+{"id": "topics6-headline-0140", "prediction": "наука", "confidence": 0.9904984270541614, "winning_probability": 0.9920820225451344, "input_tokens": 564, "elapsed_seconds": 5.9261}
+{"id": "domain18-massive_scenario-0021", "prediction": "datetime", "confidence": 0.994621825390075, "winning_probability": 0.9952940972163157, "input_tokens": 508, "elapsed_seconds": 5.5549}
+{"id": "emotion_choice-cedr-0036", "prediction": "страх", "confidence": 0.8641040684806638, "winning_probability": 0.8867533904005531, "input_tokens": 510, "elapsed_seconds": 5.8931}
+{"id": "entity_sentiment-rusentne-2028", "prediction": "Отрицательная", "confidence": 0.4245117180006674, "winning_probability": 0.6163411453337783, "input_tokens": 588, "elapsed_seconds": 6.1168}
+{"id": "grnti28-grnti-0083", "prediction": "Литература. Литературоведение. Устное народное творчество", "confidence": 0.9915708158895985, "winning_probability": 0.9926244639033986, "input_tokens": 785, "elapsed_seconds": 8.1606}
+{"id": "intents60-massive_intent-0021", "prediction": "audio_volume_down", "confidence": 0.999862670361, "winning_probability": 0.999879836565875, "input_tokens": 534, "elapsed_seconds": 5.3995}
+{"id": "oecd29-oecd-0065", "prediction": "Науки об образовании", "confidence": 0.8534073966546515, "winning_probability": 0.8717314720728201, "input_tokens": 814, "elapsed_seconds": 8.7037}
+{"id": "sentiment3-rureviews-0096", "prediction": "negative", "confidence": 0.9944281945936967, "winning_probability": 0.9962854630624646, "input_tokens": 415, "elapsed_seconds": 4.4514}
+{"id": "sentiment_film3-kinopoisk-0115", "prediction": "Good", "confidence": 0.9961120351407967, "winning_probability": 0.9974080234271979, "input_tokens": 490, "elapsed_seconds": 5.0796}
+{"id": "task_type35-pollux_instructions-0048", "prediction": "Написать научный текст", "confidence": 0.6052630218484477, "winning_probability": 0.6546051441173918, "input_tokens": 634, "elapsed_seconds": 6.8015}
+{"id": "topics6-headline-0089", "prediction": "культура", "confidence": 0.9800219622865377, "winning_probability": 0.9833516352387814, "input_tokens": 568, "elapsed_seconds": 6.1769}
+{"id": "domain18-massive_scenario-0016", "prediction": "audio", "confidence": 0.9961082777357131, "winning_probability": 0.996594743018749, "input_tokens": 508, "elapsed_seconds": 5.2836}
+{"id": "emotion_choice-cedr-0030", "prediction": "радость", "confidence": 0.9221102261134981, "winning_probability": 0.9350918550945818, "input_tokens": 521, "elapsed_seconds": 6.2084}
+{"id": "entity_sentiment-rusentne-2076", "prediction": "Отрицательная", "confidence": 0.7377014415629176, "winning_probability": 0.8251342943752784, "input_tokens": 590, "elapsed_seconds": 6.2955}
+{"id": "grnti28-grnti-0084", "prediction": "История. исторические науки", "confidence": 0.8249423641342315, "winning_probability": 0.8468245686174526, "input_tokens": 874, "elapsed_seconds": 8.8997}
+{"id": "intents60-massive_intent-0073", "prediction": "iot_coffee", "confidence": 0.999447870903234, "winning_probability": 0.9995168870403297, "input_tokens": 547, "elapsed_seconds": 5.654}
+{"id": "oecd29-oecd-0103", "prediction": "Философия, этика, религиоведение", "confidence": 0.9611648680569932, "winning_probability": 0.966019259549869, "input_tokens": 726, "elapsed_seconds": 7.9335}
+{"id": "sentiment3-rureviews-0101", "prediction": "negative", "confidence": 0.5270689020789426, "winning_probability": 0.6847126013859618, "input_tokens": 420, "elapsed_seconds": 4.2293}
+{"id": "sentiment_film3-kinopoisk-0114", "prediction": "Good", "confidence": 0.8297924164159027, "winning_probability": 0.8865282776106019, "input_tokens": 901, "elapsed_seconds": 9.6559}
+{"id": "task_type35-pollux_instructions-0007", "prediction": "ИИ как персонаж (экспертная ситуация)", "confidence": 0.9688181565656204, "winning_probability": 0.9727158869949178, "input_tokens": 630, "elapsed_seconds": 6.9945}
+{"id": "topics6-headline-0116", "prediction": "происшествия", "confidence": 0.6140125686881251, "winning_probability": 0.6783438072401042, "input_tokens": 567, "elapsed_seconds": 6.3624}
+{"id": "domain18-massive_scenario-0059", "prediction": "general", "confidence": 0.5280229984526583, "winning_probability": 0.587020123646076, "input_tokens": 499, "elapsed_seconds": 5.3711}
+{"id": "emotion_choice-cedr-0025", "prediction": "нет эмоции", "confidence": 0.9641360506268585, "winning_probability": 0.9701133755223821, "input_tokens": 533, "elapsed_seconds": 5.7193}
+{"id": "entity_sentiment-rusentne-2157", "prediction": "Нейтральная", "confidence": 0.6846347444797032, "winning_probability": 0.7897564963198022, "input_tokens": 582, "elapsed_seconds": 6.4757}
+{"id": "grnti28-grnti-0101", "prediction": "Пищевая промышленность", "confidence": 0.9200516220632898, "winning_probability": 0.9300451693053786, "input_tokens": 1028, "elapsed_seconds": 10.7019}
+{"id": "intents60-massive_intent-0025", "prediction": "takeaway_query", "confidence": 0.9987190861934628, "winning_probability": 0.99887920041928, "input_tokens": 559, "elapsed_seconds": 6.5429}
+{"id": "oecd29-oecd-0068", "prediction": "Энергетика и рациональное природопользование", "confidence": 0.9839160687292708, "winning_probability": 0.985926560138112, "input_tokens": 1011, "elapsed_seconds": 10.8096}
+{"id": "sentiment3-rureviews-0003", "prediction": "negative", "confidence": 0.9977432544062393, "winning_probability": 0.9984955029374929, "input_tokens": 444, "elapsed_seconds": 4.7414}
+{"id": "sentiment_film3-kinopoisk-0025", "prediction": "Neutral", "confidence": 0.8021719895755589, "winning_probability": 0.8681146597170394, "input_tokens": 714, "elapsed_seconds": 7.3754}
+{"id": "task_type35-pollux_instructions-0026", "prediction": "Проанализировать код", "confidence": 0.7888652888925051, "winning_probability": 0.815257127780942, "input_tokens": 646, "elapsed_seconds": 7.2993}
+{"id": "topics6-headline-0145", "prediction": "наука", "confidence": 0.9918181005562063, "winning_probability": 0.9931817504635053, "input_tokens": 563, "elapsed_seconds": 14.3278}
+{"id": "domain18-massive_scenario-0079", "prediction": "music", "confidence": 0.948827055693813, "winning_probability": 0.9552236737320864, "input_tokens": 501, "elapsed_seconds": 5.0964}
+{"id": "emotion_choice-cedr-0005", "prediction": "грусть", "confidence": 0.9994051263131167, "winning_probability": 0.9995042719275973, "input_tokens": 516, "elapsed_seconds": 5.2926}
+{"id": "entity_sentiment-rusentne-2008", "prediction": "Отрицательная", "confidence": 0.3564595865870203, "winning_probability": 0.5709730577246802, "input_tokens": 580, "elapsed_seconds": 10.5781}
+{"id": "grnti28-grnti-0009", "prediction": "Горное дело", "confidence": 0.7593504363341427, "winning_probability": 0.7894316317923749, "input_tokens": 862, "elapsed_seconds": 11.6806}
+{"id": "intents60-massive_intent-0047", "prediction": "iot_hue_lightdim", "confidence": 0.9995985907681335, "winning_probability": 0.9996487669221168, "input_tokens": 546, "elapsed_seconds": 10.1221}
+{"id": "oecd29-oecd-0010", "prediction": "История и археология", "confidence": 0.9923195079703875, "winning_probability": 0.993279569474089, "input_tokens": 985, "elapsed_seconds": 10.8143}
+{"id": "sentiment3-rureviews-0076", "prediction": "positive", "confidence": 0.9508569257506044, "winning_probability": 0.967237950500403, "input_tokens": 433, "elapsed_seconds": 5.0334}
+{"id": "sentiment_film3-kinopoisk-0090", "prediction": "Good", "confidence": 0.995004528001069, "winning_probability": 0.996669685334046, "input_tokens": 929, "elapsed_seconds": 9.8321}
+{"id": "task_type35-pollux_instructions-0000", "prediction": "Анализ данных", "confidence": 0.9542600540032169, "winning_probability": 0.9599775472528148, "input_tokens": 691, "elapsed_seconds": 7.8891}
+{"id": "topics6-headline-0031", "prediction": "культура", "confidence": 0.992196772392756, "winning_probability": 0.9934973103272967, "input_tokens": 566, "elapsed_seconds": 6.6908}
