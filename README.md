@@ -10,7 +10,11 @@ This community conversion of [Jina AI’s NVFP4 checkpoint](https://huggingface.
 
 ## Why ik_llama.cpp?
 
-We wanted to run on a Xeon E5-2690 v4 with AVX2 and no GPU. [ik_llama.cpp at 5f857f3](https://github.com/ikawrakow/ik_llama.cpp/tree/5f857f39f1c5cedcbc6c9d7c1939386cd20e6796) already had the Gemma 4 graph, [AVX2 kernels for NVFP4_KS](https://github.com/usemarkbot/ik_llama.cpp/blob/jina-v1.0.0/ggml/src/iqk/iqk_gemm_legacy_quants.cpp#L3822) and an API for reading hidden states. That let us keep the original four-bit expert weights and add a small adapter in `jina/`. We did not benchmark other engines head to head.
+Our entire inference workload runs on CPUs. We chose [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) for its focus on CPU throughput, particularly optimized matrix multiplication for quantized weights. On our dual Xeon server, request latency matters more than fitting the model into RAM.
+
+## Porting Jina to the engine
+
+[ik_llama.cpp at 5f857f3](https://github.com/ikawrakow/ik_llama.cpp/tree/5f857f39f1c5cedcbc6c9d7c1939386cd20e6796) already had the Gemma 4 graph, [AVX2 kernels for NVFP4_KS](https://github.com/usemarkbot/ik_llama.cpp/blob/jina-v1.0.0/ggml/src/iqk/iqk_gemm_legacy_quants.cpp#L3822) and an API for reading hidden states. That let us keep the original four-bit expert weights and add a small adapter in `jina/`. We did not benchmark other engines head to head.
 
 ## Build and run
 

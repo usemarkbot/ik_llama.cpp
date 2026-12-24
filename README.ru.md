@@ -10,7 +10,11 @@
 
 ## Почему мы выбрали ik_llama.cpp
 
-Наша задача — запустить модель на Xeon E5-2690 v4 с AVX2 без видеокарты. В [ik_llama.cpp версии 5f857f3](https://github.com/ikawrakow/ik_llama.cpp/tree/5f857f39f1c5cedcbc6c9d7c1939386cd20e6796) уже были вычислительный граф Gemma 4, [ядра NVFP4_KS для AVX2](https://github.com/usemarkbot/ik_llama.cpp/blob/jina-v1.0.0/ggml/src/iqk/iqk_gemm_legacy_quants.cpp#L3822) и доступ к скрытым состояниям. Это позволило сохранить исходные четырёхбитные веса экспертов. Для Jina мы добавили адаптер в каталог `jina/`. Скорость разных движков мы не сравнивали.
+Весь инференс у нас работает на CPU. Мы выбрали [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) за оптимизации для процессоров. В частности, в этом форке ускорили умножение матриц с квантованными весами. На нашем сервере с двумя Xeon памяти хватает с запасом. Для нас важнее время обработки запроса.
+
+## Перенос Jina на движок
+
+В [ik_llama.cpp версии 5f857f3](https://github.com/ikawrakow/ik_llama.cpp/tree/5f857f39f1c5cedcbc6c9d7c1939386cd20e6796) уже были вычислительный граф Gemma 4, [ядра NVFP4_KS для AVX2](https://github.com/usemarkbot/ik_llama.cpp/blob/jina-v1.0.0/ggml/src/iqk/iqk_gemm_legacy_quants.cpp#L3822) и доступ к скрытым состояниям. Это позволило сохранить исходные четырёхбитные веса экспертов. Для Jina мы добавили адаптер в каталог `jina/`. Скорость разных движков мы не сравнивали.
 
 ## Сборка и запуск
 
