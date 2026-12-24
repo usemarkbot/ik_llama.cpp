@@ -10,7 +10,7 @@ This community conversion of [Jina AI’s NVFP4 checkpoint](https://huggingface.
 
 ## Why ik_llama.cpp?
 
-We wanted to run on a Xeon E5-2690 v4 with AVX2 and no GPU. [ik_llama.cpp at 5f857f3](https://github.com/ikawrakow/ik_llama.cpp/tree/5f857f39f1c5cedcbc6c9d7c1939386cd20e6796) already had the Gemma 4 graph, CPU kernels for NVFP4_KS and an API for reading hidden states. That let us keep the original four-bit expert weights and add a small adapter in `jina/`. We did not benchmark other engines head to head.
+We wanted to run on a Xeon E5-2690 v4 with AVX2 and no GPU. [ik_llama.cpp at 5f857f3](https://github.com/ikawrakow/ik_llama.cpp/tree/5f857f39f1c5cedcbc6c9d7c1939386cd20e6796) already had the Gemma 4 graph, [AVX2 kernels for NVFP4_KS](https://github.com/usemarkbot/ik_llama.cpp/blob/jina-v1.0.0/ggml/src/iqk/iqk_gemm_legacy_quants.cpp#L3822) and an API for reading hidden states. That let us keep the original four-bit expert weights and add a small adapter in `jina/`. We did not benchmark other engines head to head.
 
 ## Build and run
 
@@ -84,7 +84,7 @@ The source script pins the upstream revision and checks all four SafeTensors sha
 
 ## CPU measurements
 
-Xeon E5-2690 v4, 24 CPU threads, no GPU. Across 23 service requests, median latency was 3.29 s below 600 input tokens and 8.62 s for 600–1,200 tokens. In a separate 14-request replay, caching the shared prefix reduced total time from 92.26 to 73.16 s (20.7%). See [raw timings](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v1.0.0/jina/bench). These small samples measure latency. We have not established numerical parity with the original implementation.
+The physical host has two Xeon E5-2690 v4 processors (28 physical cores, 56 hardware threads) and 256 GB RAM. The VM has 28 vCPUs. We ran Jina with **24 CPU threads and no GPU**. Across 23 service requests, median latency was 3.29 s below 600 input tokens and 8.62 s for 600–1,200 tokens. In a separate 14-request replay, caching the shared prefix reduced total time from 92.26 to 73.16 s (20.7%). See [raw timings](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v1.0.0/jina/bench). These small samples measure latency. We have not established numerical parity with the original implementation.
 
 ## Attribution and license
 
