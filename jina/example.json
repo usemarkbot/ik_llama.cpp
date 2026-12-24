@@ -1,0 +1,13 @@
+{
+  "state": "I was charged twice for my last order.",
+  "questions": {
+    "route": {
+      "type": "choice",
+      "instructions": "Which team should handle this ticket?",
+      "criteria": {
+        "billing": "Charges, payments and refunds",
+        "technical": "Software errors and connectivity"
+      }
+    }
+  }
+}

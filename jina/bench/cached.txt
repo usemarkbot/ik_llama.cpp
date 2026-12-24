@@ -1,0 +1,14 @@
+choice 465 5.3
+choice 1140 9.51
+choice 956 8.38
+choice 465 3.26
+choice 480 4.76
+choice 565 7.64
+choice 565 6.44
+choice 465 2.3
+choice 574 3.48
+choice 566 3.52
+choice 573 3.43
+choice 565 4.75
+choice 574 6.86
+choice 565 3.53
