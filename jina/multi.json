@@ -1,0 +1,27 @@
+{
+  "state": "I was charged twice for my last order.",
+  "questions": {
+    "route": {
+      "type": "choice",
+      "instructions": "Which team should handle this ticket?",
+      "criteria": {
+        "billing": "Charges, payments and refunds",
+        "technical": "Software errors and connectivity"
+      }
+    },
+    "charged": {
+      "type": "noul",
+      "instructions": "Does the customer report a duplicate charge?"
+    },
+    "impact": {
+      "type": "score",
+      "instructions": "Rate the impact on the customer.",
+      "criteria": [
+        "No impact",
+        "Inconvenience",
+        "Financial loss"
+      ]
+    }
+  },
+  "model": "jina-decision-v1"
+}

@@ -797,7 +797,7 @@ int main(int argc, char ** argv) {
                 return httplib::Server::HandlerResponse::Handled;
             }
             if (!(req.method == "GET" && req.path == "/health") &&
-                !(req.method == "POST" && req.path == "/v1/systemone")) {
+                !(req.method == "POST" && (req.path == "/v1/systemone" || req.path == "/v1/decisions"))) {
                 res.status = 404;
                 res.set_content("{}", "application/json");
                 return httplib::Server::HandlerResponse::Handled;
@@ -1753,6 +1753,27 @@ int main(int argc, char ** argv) {
             res_err(res, format_error_response("Expected a JSON object", ERROR_TYPE_INVALID_REQUEST));
             return;
         }
+        const bool jina = decision.type == COMMON_DECISION_TYPE_JINA;
+        if (req.path == "/v1/decisions" && !jina) {
+            res_err(res, format_error_response("Model does not support Jina decisions", ERROR_TYPE_NOT_SUPPORTED));
+            return;
+        }
+        if (req.path == "/v1/decisions") {
+            if (!body.contains("model") || !body.at("model").is_string() ||
+                (body.at("model") != "jina-decision-v1" && body.at("model") != params.model_alias)) {
+                res_err(res, format_error_response("Expected jina-decision-v1 or the configured model alias", ERROR_TYPE_INVALID_REQUEST));
+                return;
+            }
+        }
+        if (jina) {
+            for (const char * key : {"files", "audio"}) {
+                if (body.contains(key) && !body.at(key).is_null() &&
+                    (!body.at(key).is_array() || !body.at(key).empty())) {
+                    res_err(res, format_error_response("Jina supports text only", ERROR_TYPE_NOT_SUPPORTED));
+                    return;
+                }
+            }
+        }
         std::vector<server_decision_question> questions;
         size_t n_images = 0;
         try {
@@ -1814,17 +1835,21 @@ int main(int argc, char ** argv) {
             answers[question.id] = decision.format_answer(question, scores);
         }
 
-        if (decision.type == COMMON_DECISION_TYPE_JINA) {
+        json usage = {{"input_tokens", n_tokens}, {"output_tokens", 0}};
+        if (jina) {
+            if (req.path == "/v1/decisions") {
+                usage["total_tokens"] = n_tokens;
+            }
             const std::chrono::duration<double> elapsed = std::chrono::steady_clock::now() - started;
-            fprintf(stderr, "choice %d %.3f\n", n_tokens, elapsed.count());
+            const char * kind = questions.size() > 1 ? "multi" :
+                                questions.front().type == SERVER_DECISION_QUESTION_SCORE ? "score" :
+                                questions.front().type == SERVER_DECISION_QUESTION_NOUL ? "noul" : "choice";
+            fprintf(stderr, "%s %d %.3f\n", kind, n_tokens, elapsed.count());
         }
         res_ok(res, json{
-            {"model",   params.model_alias},
-            {"answers", answers},
-            {"usage",   {
-                {"input_tokens",  n_tokens},
-                {"output_tokens", 0},
-            }},
+            {"model",    params.model_alias},
+            {"answers",  answers},
+            {"usage",    usage},
         });
     };
 
@@ -2387,6 +2412,7 @@ int main(int argc, char ** argv) {
     svr->Post("/embeddings",          handle_embeddings);
     svr->Post("/v1/embeddings",       handle_embeddings_oai);
     svr->Post("/v1/systemone",        handle_systemone);
+    svr->Post("/v1/decisions",        handle_systemone);
     svr->Post("/tokenize",            handle_tokenize);
     svr->Post("/detokenize",          handle_detokenize);
     svr->Post("/apply-template",      handle_apply_template);

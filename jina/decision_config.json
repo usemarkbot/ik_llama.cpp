@@ -1,0 +1,8 @@
+{
+  "base_model": "google/gemma-4-26B-A4B-it",
+  "temperatures": {
+    "choice": 0.86,
+    "noul": 0.174,
+    "score": 0.603
+  }
+}

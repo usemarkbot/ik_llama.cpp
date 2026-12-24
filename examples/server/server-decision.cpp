@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
+#include <fstream>
 #include <stdexcept>
 
 static const char * decision_question_type_name(server_decision_question_type type) {
@@ -15,6 +17,18 @@ static const char * decision_question_type_name(server_decision_question_type ty
 
 // lev reads noul from a rating scale: 0 = certainly no, 8 = certainly yes
 static const size_t DECISION_LEV_N_RATINGS = 9;
+
+// Marker order in Jina Decision v1 is choice[255], level[10], yes, no.
+static constexpr size_t JINA_CHOICES = 255;
+static constexpr size_t JINA_LEVELS  = 10;
+static size_t jina_offset(server_decision_question_type t) {
+    switch (t) {
+        case SERVER_DECISION_QUESTION_CHOICE: return 0;
+        case SERVER_DECISION_QUESTION_SCORE:  return JINA_CHOICES;
+        case SERVER_DECISION_QUESTION_NOUL:   return JINA_CHOICES + JINA_LEVELS;
+    }
+    throw std::invalid_argument("invalid Jina question type");
+}
 
 static std::string decision_meta_str(const llama_model * model, const std::string & key) {
     char buf[256];
@@ -94,16 +108,35 @@ void server_decision_context::init(const llama_model * model) {
         if (!temperatures.count("choice") || !std::isfinite(temperatures.at("choice"))) {
             throw std::runtime_error("missing or invalid Jina choice temperature");
         }
-        for (int i = 0; i < 255; ++i) {
-            const auto marker = string_format("<|choice_%d|>", i);
+        // Original choice-only GGUF files still contain all marker weights.
+        // Missing temperatures can be supplied from the checkpoint's decision_config.json.
+        if (const char * path = std::getenv("JINA_DECISION_CONFIG")) {
+            std::ifstream input(path);
+            if (!input) throw std::runtime_error("cannot open JINA_DECISION_CONFIG");
+            const auto cfg = json::parse(input).at("temperatures");
+            for (const char * key : {"choice", "score", "noul"}) {
+                const float v = cfg.at(key).get<float>();
+                if (!std::isfinite(v) || v <= 0 ||
+                    (temperatures.count(key) && std::abs(temperatures.at(key) - v) > 1e-6f)) {
+                    throw std::runtime_error(std::string("invalid or conflicting Jina temperature: ") + key);
+                }
+                temperatures.emplace(key, v);
+            }
+        }
+        auto add_marker = [&](const std::string & marker) {
             const auto ids = common_tokenize(vocab, marker, false, true);
-            if (ids.size() != 1 || ids.front() != 262144 + i) {
+            if (ids.size() != 1 || ids.front() != 262144 + (int) labels.size()) {
                 throw std::runtime_error("invalid Jina marker: " + marker);
             }
             labels.push_back(ids.front());
             label_texts.push_back(marker);
-        }
-        n_options_max = labels.size();
+        };
+        for (int i = 0; i < (int) JINA_CHOICES; ++i) add_marker(string_format("<|choice_%d|>", i));
+        for (int i = 0; i < (int) JINA_LEVELS; ++i) add_marker(string_format("<|level_%d|>", i));
+        add_marker("<|yes|>");
+        add_marker("<|no|>");
+        n_options_max = JINA_CHOICES;
+        noul_true_first = true;
     } else if (model_type == COMMON_DECISION_TYPE_OPENJEV) {
         // one letter per option, each must be a single token
         const std::string letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -155,8 +188,18 @@ std::vector<server_decision_question> server_decision_context::parse_questions(c
         throw std::invalid_argument("\"questions\" must be a non-empty object");
     }
 
-    if (type == COMMON_DECISION_TYPE_JINA && body.at("questions").size() != 1) {
-        throw std::invalid_argument("Jina requires exactly one question");
+    const bool jina = type == COMMON_DECISION_TYPE_JINA;
+    const auto content = [](const json & v) {
+        return v.is_string() || v.is_object() || v.is_array();
+    };
+    if (jina && body.contains("stream") && body.at("stream") != false) {
+        throw std::invalid_argument("streaming is not supported");
+    }
+    if (jina && !content(body.at("state"))) {
+        throw std::invalid_argument("Jina state must be a string, object or array");
+    }
+    if (jina && body.at("questions").size() > 128) {
+        throw std::invalid_argument("Jina accepts up to 128 questions per request");
     }
     std::vector<server_decision_question> questions;
     for (const auto & [id, q] : body.at("questions").items()) {
@@ -166,13 +209,22 @@ std::vector<server_decision_question> server_decision_context::parse_questions(c
         if (!q.is_object()) {
             throw err("must be an object");
         }
-        if (!q.contains("instructions") || q.at("instructions").is_null()) {
+        if (jina && q.contains("multiple") && q.at("multiple") != false) {
+            throw err("Jina does not support multiple selections");
+        }
+        if (!jina && (!q.contains("instructions") || q.at("instructions").is_null())) {
             throw err("\"instructions\" must be provided");
         }
 
         server_decision_question question;
         question.id           = id;
-        question.instructions = q.at("instructions");
+        question.instructions = q.contains("instructions") ? q.at("instructions") : json();
+        if (jina && !question.instructions.is_null() && !content(question.instructions)) {
+            throw err("instructions must be text, an object, an array or null");
+        }
+        if (!q.contains("type") || !q.at("type").is_string()) {
+            throw err("type must be a string");
+        }
 
         const std::string type_name = json_value(q, "type", std::string());
         const json        criteria  = q.contains("criteria") ? q.at("criteria") : json();
@@ -183,7 +235,10 @@ std::vector<server_decision_question> server_decision_context::parse_questions(c
                 throw err("\"criteria\" must be a non-empty object");
             }
             for (const auto & [key, description] : criteria.items()) {
-                question.options.push_back({key, description});
+                if (jina && !description.is_null() && !content(description)) {
+                    throw err("choice descriptions must be text, objects, arrays or null");
+                }
+                question.options.push_back({key, jina && description.is_null() ? json(key) : description});
             }
         } else if (type_name == "score") {
             question.type = SERVER_DECISION_QUESTION_SCORE;
@@ -191,12 +246,25 @@ std::vector<server_decision_question> server_decision_context::parse_questions(c
                 throw err("\"criteria\" must be an array of 2 to 10 levels");
             }
             for (size_t i = 0; i < criteria.size(); i++) {
+                if (jina && !content(criteria.at(i))) {
+                    throw err("score levels must be text, objects or arrays");
+                }
                 question.options.push_back({std::to_string(i), criteria.at(i)});
             }
         } else if (type_name == "noul") {
             question.type = SERVER_DECISION_QUESTION_NOUL;
             if (!criteria.is_null() && !criteria.is_object()) {
                 throw err("\"criteria\" must be an object");
+            }
+            if (jina && criteria.is_object()) {
+                for (const auto & [key, description] : criteria.items()) {
+                    if (key != "false" && key != "true") {
+                        throw err("noul criteria may only specify true and false");
+                    }
+                    if (!description.is_null() && !content(description)) {
+                        throw err("noul descriptions must be text, objects, arrays or null");
+                    }
+                }
             }
             for (const char * key : {"false", "true"}) {
                 question.options.push_back({key, criteria.is_object() && criteria.contains(key) ? criteria.at(key) : json()});
@@ -208,9 +276,14 @@ std::vector<server_decision_question> server_decision_context::parse_questions(c
             throw err("\"type\" must be one of: choice, score, noul");
         }
 
-        if (type == COMMON_DECISION_TYPE_JINA &&
-                (question.type != SERVER_DECISION_QUESTION_CHOICE || question.options.size() < 2)) {
-            throw err("Jina requires a choice question with at least two options");
+        if (type == COMMON_DECISION_TYPE_JINA) {
+            if (question.type == SERVER_DECISION_QUESTION_CHOICE && question.options.size() < 2) {
+                throw err("Jina requires at least two options for choice");
+            }
+            const auto it = temperatures.find(type_name);
+            if (it == temperatures.end() || !std::isfinite(it->second) || it->second <= 0) {
+                throw err("missing Jina temperature for " + type_name + ", supply JINA_DECISION_CONFIG");
+            }
         }
         if (question.options.size() > n_options_max) {
             throw err(string_format("too many options (%zu), this model supports at most %zu", question.options.size(), n_options_max));
@@ -373,8 +446,18 @@ std::string server_decision_context::render(
         std::string blocks;
         for (size_t i = 0; i < question.options.size(); ++i) {
             const auto & opt = question.options[i];
-            blocks += "<choice key=\"" + jina_key(opt.key) + "\">\n" + label_texts[i] + "\n"
-                    + jina_text(opt.description) + "\n</choice>\n";
+            const auto & marker = label_texts[jina_offset(question.type) + i];
+            const auto text = jina_text(opt.description);
+            if (question.type == SERVER_DECISION_QUESTION_CHOICE) {
+                blocks += "<choice key=\"" + jina_key(opt.key) + "\">\n" + marker + "\n" + text + "\n</choice>\n";
+            } else if (question.type == SERVER_DECISION_QUESTION_SCORE) {
+                blocks += "<level index=\"" + std::to_string(i) + "\">\n" + marker + "\n" + text + "\n</level>\n";
+            } else if (opt.description.is_null()) {
+                blocks += marker + "\n";
+            } else {
+                const std::string tag = opt.key == "true" ? "yes" : "no";
+                blocks += "<" + tag + ">\n" + marker + "\n" + text + "\n</" + tag + ">\n";
+            }
         }
         inp["state"] = jina_text(state);
         inp["instructions"] = jina_text(question.instructions);
@@ -418,7 +501,8 @@ void server_decision_context::fill_task(
     const std::string prompt = render(state, questions, question, variant);
 
     // lev reads the ratings of a noul question at its first labels, not at the digits
-    task.decision.labels.assign(labels.begin(), labels.begin() + n_outputs(question));
+    const size_t offset = type == COMMON_DECISION_TYPE_JINA ? jina_offset(question.type) : 0;
+    task.decision.labels.assign(labels.begin() + offset, labels.begin() + offset + n_outputs(question));
     const auto ids = common_tokenize(vocab, prompt, false, true);
     if (type == COMMON_DECISION_TYPE_JINA) {
         // Reusing a different prefix changes quantized batch boundaries and
@@ -426,7 +510,7 @@ void server_decision_context::fill_task(
         task.data["cache_prompt"] = false;
         size_t next = 0;
         for (const auto id : ids) {
-            if (id >= labels.front() && (next == task.decision.labels.size() || id != labels[next++])) {
+            if (id >= labels.front() && (next == task.decision.labels.size() || id != task.decision.labels[next++])) {
                 throw std::invalid_argument("unexpected Jina marker in prompt");
             }
         }

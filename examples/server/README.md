@@ -814,6 +814,8 @@ This endpoint works by converting Responses requests into Chat Completions reque
 
 ### POST `/v1/systemone`: TypeSafe-compatible System One API
 
+This fork runs Jina Decision v1 through the same SystemOne handler. It accepts 1–128 text questions about a single state. Each question can be a `choice` (2–255 options), a `score` (2–10 ordered levels) or a `noul` (probability of yes). For Jina only, `POST /v1/decisions` also accepts these questions, requires `model` and adds `usage.total_tokens` to the response. See the [Jina specification](../../jina/SPEC.md) and [SystemOne schema](../../jina/systemone.schema.json).
+
 Answers typed questions about a `state` with a decision model (for example: lev, openjev). The model type is read from `<arch>.decision.type` in the model file.
 
 Follows the [TypeSafe API](https://docs.typesafe.ai/api), streaming is not supported. Image input is not supported.

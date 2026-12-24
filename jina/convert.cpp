@@ -122,12 +122,14 @@ static void metadata(gguf_context * gg, const json & h) {
             h.at("top_k_experts") == 8 && h.at("hidden_size") == 2816 &&
             h.at("moe_intermediate_size") == 704, "Not Jina Decision v1");
     const auto config = json::parse(read_text("weights/decision_config.json"));
-    const float temp = config.at("temperatures").at("choice").get<float>();
-    require(temp > 0 && std::isfinite(temp), "Invalid temperature");
     gguf_set_val_str(gg, "general.architecture", "gemma4");
     gguf_set_val_str(gg, "general.name", "Jina Decision v1 NVFP4 text");
     gguf_set_val_str(gg, "gemma4.decision.type", "jina");
-    gguf_set_val_f32(gg, "gemma4.decision.temperature.choice", temp);
+    for (const char * key : {"choice", "score", "noul"}) {
+        const float temp = config.at("temperatures").at(key).get<float>();
+        require(temp > 0 && std::isfinite(temp), string("Invalid temperature for ") + key);
+        gguf_set_val_f32(gg, (string("gemma4.decision.temperature.") + key).c_str(), temp);
+    }
     gguf_set_val_str(gg, "tokenizer.chat_template.systemone", read_text("jina/systemone.jinja").c_str());
     gguf_set_val_u32(gg, "general.file_type", LLAMA_FTYPE_MOSTLY_NVFP4_KS);
     gguf_set_val_u32(gg, "gemma4.context_length", h.at("max_position_embeddings"));
