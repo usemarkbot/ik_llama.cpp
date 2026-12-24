@@ -2,11 +2,11 @@
 
 # Jina Decision v1 on CPU · Native GGUF
 
-[GGUF](https://huggingface.co/usemarkbot/jina-decision-v1-NVFP4-GGUF/tree/main) · [C++](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v2.0.0/jina) · [Jina AI](https://huggingface.co/jinaai/jina-decision-v1-nvfp4/tree/61504911ac405c3767a2c797e71de1363280682c)
+[GGUF](https://huggingface.co/usemarkbot/jina-decision-v1-NVFP4-GGUF/tree/main) · [C++](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v2.0.1/jina) · [Jina AI](https://huggingface.co/jinaai/jina-decision-v1-nvfp4/tree/61504911ac405c3767a2c797e71de1363280682c)
 
 **One model file, one C++ server.** This community build runs Jina Decision v1 directly in `llama-server` through `POST /v1/systemone`. It chooses from the options you supply and returns a probability for each one. The converter, build and server work without Python.
 
-Use **[our Jina fork](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v2.0.0)** with **[jina.gguf](https://huggingface.co/usemarkbot/jina-decision-v1-NVFP4-GGUF/resolve/main/jina.gguf)** (16.53 GiB). The file includes the tokenizer, prompt template, marker embeddings, decision head and temperature. Older builds cannot load this compact output head. If upgrading from v1, start in a fresh directory. You can leave the old files in place.
+Use **[our Jina fork](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v2.0.1)** with **[jina.gguf](https://huggingface.co/usemarkbot/jina-decision-v1-NVFP4-GGUF/resolve/main/jina.gguf)** (16.53 GiB). The file includes the tokenizer, prompt template, marker embeddings, decision head and temperature. Older builds cannot load this compact output head. If upgrading from v1, start in a fresh directory. You can leave the old files in place.
 
 ## Why ik_llama.cpp?
 
@@ -17,7 +17,7 @@ We run inference on CPUs. We chose [ik_llama.cpp](https://github.com/ikawrakow/i
 Tested on Linux x86-64 with AVX2, GCC 13 and CMake 3.28. Install Git, curl, CMake, GCC/G++ with OpenMP, make and sha256sum. Allow about 32 GiB of RAM and 22 GiB of disk space. Build on the target machine because the build uses native CPU instructions. Adjust the thread count to your CPU.
 
 ```bash
-git clone --depth 1 --branch jina-v2.0.0 https://github.com/usemarkbot/ik_llama.cpp.git
+git clone --depth 1 --branch jina-v2.0.1 https://github.com/usemarkbot/ik_llama.cpp.git
 cd ik_llama.cpp
 bash jina/build.sh
 bash jina/download.sh
@@ -60,7 +60,7 @@ The example file contains the following request.
 }
 ```
 
-Expect `answers.route.choice` to be `billing`. The probabilities in `answers.route.probabilities` sum to one. For compatibility with our earlier adapter, `confidence` is the winning probability. The hosted Jina API reports a different confidence value. Compare the `probabilities` fields directly. The server generates zero output tokens. Install jq and run `bash jina/test.sh` for the request-order and validation tests.
+Expect `answers.route.choice` to be `billing`. The probabilities in `answers.route.probabilities` sum to one. Since v2.0.1, `confidence` follows the Jina API formula `(n * p_max - 1) / (n - 1)`, where `n` is the number of options and `p_max` is the largest probability. For three options, a winning probability of 0.75 yields confidence 0.625. Check thresholds when upgrading from v2.0.0, which returned the winning probability. The server generates zero output tokens. Install jq and run `bash jina/test.sh` for the request-order and validation tests.
 
 ## Scope and reproducibility
 
@@ -95,6 +95,8 @@ We sent the same 12 synthetic cases twice, reversing the option order the second
 
 The mean total variation distance between the two probability distributions was 0.0141 (half the sum of absolute differences per request, averaged over 24 requests). The largest individual probability difference was 11.04 percentage points. The hosted API does not identify its exact checkpoint and arithmetic in the response. This small test does not establish equivalence to BF16 or to the original GPU implementation. Use the `body` field of each entry in [challenges.json](jina/challenges.json) as the POST body. Preserve key order.
 
+On a second pass the API selected the same 24 labels. The winning probability changed by up to 5.18 percentage points between API calls. The CPU run returned identical probabilities in reverse request order. Using normalized confidence and a threshold of 0.65, the CPU and the API fell on opposite sides in 1 of 24 requests on both passes. In that case both mistook equality for a value below the limit. The CPU confidence was 0.604 and the first API confidence was 0.769.
+
 ## Credits and license
 
-[Jina AI](https://huggingface.co/jinaai/jina-decision-v1) trained the model. We repacked the text weights, integrated the decision head and adapted Jina’s prompt formatting from `modeling.py`. The weights, tokenizer and adapted template are subject to [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Credit Jina AI and use the model for noncommercial purposes. The [engine license](https://github.com/usemarkbot/ik_llama.cpp/blob/jina-v2.0.0/LICENSE) is MIT. This is an independent community release.
+[Jina AI](https://huggingface.co/jinaai/jina-decision-v1) trained the model. We repacked the text weights, integrated the decision head and adapted Jina’s prompt formatting from `modeling.py`. The weights, tokenizer and adapted template are subject to [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Credit Jina AI and use the model for noncommercial purposes. The [engine license](https://github.com/usemarkbot/ik_llama.cpp/blob/jina-v2.0.1/LICENSE) is MIT. This is an independent community release.

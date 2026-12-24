@@ -2,11 +2,11 @@
 
 # Jina Decision v1 на CPU в формате GGUF
 
-[GGUF](https://huggingface.co/usemarkbot/jina-decision-v1-NVFP4-GGUF/tree/main) · [C++](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v2.0.0/jina) · [Jina AI](https://huggingface.co/jinaai/jina-decision-v1-nvfp4/tree/61504911ac405c3767a2c797e71de1363280682c)
+[GGUF](https://huggingface.co/usemarkbot/jina-decision-v1-NVFP4-GGUF/tree/main) · [C++](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v2.0.1/jina) · [Jina AI](https://huggingface.co/jinaai/jina-decision-v1-nvfp4/tree/61504911ac405c3767a2c797e71de1363280682c)
 
 Модель выбирает один из предложенных вариантов. В ответе вы получаете его название и вероятности всех вариантов. Сервер `llama-server` принимает запросы по адресу `POST /v1/systemone`. Для сборки, конвертации и запуска Python не нужен.
 
-Скачайте [нашу версию ik_llama.cpp](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v2.0.0) и [jina.gguf](https://huggingface.co/usemarkbot/jina-decision-v1-NVFP4-GGUF/resolve/main/jina.gguf) размером 16,53 ГиБ. В GGUF входят токенизатор, шаблон запроса, эмбеддинги маркеров, выходной слой и температура. Старые сборки не поддерживают компактный выходной слой. При переходе с первой версии используйте новый каталог.
+Скачайте [нашу версию ik_llama.cpp](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v2.0.1) и [jina.gguf](https://huggingface.co/usemarkbot/jina-decision-v1-NVFP4-GGUF/resolve/main/jina.gguf) размером 16,53 ГиБ. В GGUF входят токенизатор, шаблон запроса, эмбеддинги маркеров, выходной слой и температура. Старые сборки не поддерживают компактный выходной слой. При переходе с первой версии используйте новый каталог.
 
 ## Почему ik_llama.cpp
 
@@ -17,7 +17,7 @@
 Проверили на Linux x86-64 с AVX2, GCC 13 и CMake 3.28. Установите Git, curl, CMake, GCC/G++ с OpenMP, make и sha256sum. Предусмотрите около 32 ГиБ оперативной памяти и 22 ГиБ на диске. Собирайте на том компьютере, где будете запускать модель. Сборка использует инструкции его процессора. Укажите подходящее число потоков.
 
 ```bash
-git clone --depth 1 --branch jina-v2.0.0 https://github.com/usemarkbot/ik_llama.cpp.git
+git clone --depth 1 --branch jina-v2.0.1 https://github.com/usemarkbot/ik_llama.cpp.git
 cd ik_llama.cpp
 bash jina/build.sh
 bash jina/download.sh
@@ -60,7 +60,7 @@ curl -fsS http://127.0.0.1:8098/v1/systemone \
 }
 ```
 
-Ожидаемый ответ в `answers.route.choice` — `billing`. Сумма значений в `answers.route.probabilities` равна единице. Для совместимости с предыдущей версией сервиса поле `confidence` содержит вероятность выбранного варианта. В API Jina это поле имеет другой смысл. Сравнивайте значения в `probabilities`. Сервер не генерирует текст. Для проверки повторных запросов и обработки ошибок установите jq и выполните `bash jina/test.sh`.
+Ожидаемый ответ в `answers.route.choice` — `billing`. Сумма значений в `answers.route.probabilities` равна единице. С версии 2.0.1 поле `confidence` рассчитывается по формуле API Jina `(n * p_max - 1) / (n - 1)`. Здесь `n` — число вариантов, а `p_max` — наибольшая вероятность. Для трёх вариантов при вероятности 0,75 значение `confidence` равно 0,625. Проверьте пороги при переходе с версии 2.0.0. В ней поле содержало саму вероятность. Сервер не генерирует текст. Для проверки повторных запросов и обработки ошибок установите jq и выполните `bash jina/test.sh`.
 
 ## Ограничения
 
@@ -96,6 +96,8 @@ SHA-256 · `3ec32980145dc575a1caaab3e829d34f84636571336cde4133bf27cef2bea321`
 
 Для каждого запроса мы сложили абсолютные разности вероятностей и разделили сумму на два. Среднее расстояние полной вариации по 24 запросам составило 0,0141. Максимальное расхождение для отдельного варианта составило 11,04 процентного пункта. API не указывает в ответе точную версию весов и способ вычислений. Этого теста недостаточно для вывода об эквивалентности с BF16 или исходной реализацией на GPU. Для повтора передайте поле `body` каждой записи из [challenges.json](jina/challenges.json) в теле POST. Сохраните порядок ключей.
 
+При повторе API сохранил выбор во всех 24 запросах. Вероятность выбранного варианта между вызовами API менялась максимум на 5,18 процентного пункта. На CPU при обратном порядке запросов вероятности совпали точно. При пороге 0,65 для нормированного поля `confidence` сервер и API в обоих прогонах оказались по разные стороны порога в 1 запросе из 24. Обе версии приняли равенство за значение ниже лимита. На CPU значение `confidence` составило 0,604, при первом вызове API — 0,769.
+
 ## Авторы и лицензия
 
-Модель обучила [Jina AI](https://huggingface.co/jinaai/jina-decision-v1). Мы переупаковали веса текстовой части, встроили выходной слой и адаптировали шаблон из `modeling.py`. На веса, токенизатор и адаптированный шаблон распространяется [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Укажите авторство Jina AI. Используйте модель только в некоммерческих целях. [Лицензия движка](https://github.com/usemarkbot/ik_llama.cpp/blob/jina-v2.0.0/LICENSE) — MIT. Это независимая сборка сообщества.
+Модель обучила [Jina AI](https://huggingface.co/jinaai/jina-decision-v1). Мы переупаковали веса текстовой части, встроили выходной слой и адаптировали шаблон из `modeling.py`. На веса, токенизатор и адаптированный шаблон распространяется [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Укажите авторство Jina AI. Используйте модель только в некоммерческих целях. [Лицензия движка](https://github.com/usemarkbot/ik_llama.cpp/blob/jina-v2.0.1/LICENSE) — MIT. Это независимая сборка сообщества.

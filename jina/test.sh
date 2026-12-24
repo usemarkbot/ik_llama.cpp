@@ -12,12 +12,13 @@ for index in 0 0 1 2 3 0; do
         ($body.questions | keys[0]) as $id |
         .answers[$id] as $answer |
         $answer.probabilities as $p |
+        ($p | length) as $n |
         .usage.output_tokens == 0 and
         .usage.input_tokens > 0 and
         ($p | keys) == ($body.questions[$id].criteria | keys) and
         (($p | add) - 1 | fabs) < 0.000001 and
-        ($p | map(.) | max) == $answer.confidence and
-        $p[$answer.choice] == $answer.confidence' <<<"$reply" >/dev/null
+        ($p | map(.) | max) == $p[$answer.choice] and
+        (((($n * $p[$answer.choice] - 1) / ($n - 1)) - $answer.confidence) | fabs) < 0.000001' <<<"$reply" >/dev/null
     if [[ $index == 0 ]]; then
         if [[ -z "$first" ]]; then first="$reply"; else [[ "$first" == "$reply" ]]; fi
         jq -e '.answers.route.choice == "billing" and .usage.input_tokens == 389' <<<"$reply" >/dev/null

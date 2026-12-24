@@ -545,7 +545,7 @@ json server_decision_context::format_answer(const server_decision_question & que
         const size_t best = std::max_element(probs.begin(), probs.end()) - probs.begin();
         answer["choice"]        = question.options[best].key;
         answer["probabilities"] = probabilities;
-        answer["confidence"]    = type == COMMON_DECISION_TYPE_JINA ? probs[best] : decision_confidence_choice(probs);
+        answer["confidence"]    = decision_confidence_choice(probs);
     } else {
         double expected = 0.0;
         json legend = json::object();
