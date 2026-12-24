@@ -70,7 +70,7 @@ Expect `answers.route.choice` to be `billing`. The chosen label’s probability 
 
 ## What changed
 
-- For each of 30 layers, the converter groups 128 experts into `gate_up` and `down` tensors. It rearranges packed nibbles and preserves block scales and the outer scale. There is no second quantization of the experts.
+- For each of 30 layers, the converter groups 128 experts into two 3D tensors, `gate_up` and `down`. It rearranges packed nibbles and preserves block scales and the outer scale. The conversion preserves the quantized expert weights. This does not imply the same activation precision as the original W4A4 runtime.
 - The converter appends 267 marker embeddings to the original vocabulary. It exports the 267 × 2,816 decision head separately. The tokenizer and temperature settings come from Jina AI.
 - `jina.cpp` reads the last normalized 2,816-element vector before the language model head. It reuses 256 matching system tokens and removes the request suffix. `serve.py` selects the applicable rows, divides scores by the choice temperature and applies softmax.
 
@@ -88,7 +88,7 @@ The source script pins the upstream revision and checks all four SafeTensors sha
 
 ## CPU measurements
 
-The physical host has two Xeon E5-2690 v4 processors (28 physical cores, 56 hardware threads) and 256 GB RAM. The VM has 28 vCPUs. We ran Jina with **24 CPU threads and no GPU**. Across 23 service requests, median latency was 3.29 s below 600 input tokens and 8.62 s for 600–1,200 tokens. In a separate 14-request replay, caching the shared prefix reduced total time from 92.26 to 73.16 s (20.7%). See [raw timings](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v1.0.0/jina/bench). These small samples measure latency. We have not established numerical parity with the original implementation.
+The physical host has two Xeon E5-2690 v4 processors (28 physical cores, 56 hardware threads) and 256 GB RAM. The VM has 28 vCPUs. We ran Jina with **24 CPU threads and no GPU**. Across 23 service requests, median latency was 3.29 s for inputs of up to 600 tokens (17 requests) and 8.62 s for 601–1,200 tokens (6 requests). In a separate 14-request replay, caching the shared prefix reduced total time from 92.26 to 73.16 s (20.7%). See [raw timings for the 14-request replay](https://github.com/usemarkbot/ik_llama.cpp/tree/jina-v1.0.0/jina/bench). These small samples measure latency. We have not established numerical parity with the original implementation.
 
 ## Attribution and license
 
